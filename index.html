@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horizon Voyages | Travel Agency</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header class="navbar">
+    <a href="#home" class="brand">Horizon<span>Voyages</span></a>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="#destinations">Destinations</a>
+      <a href="#packages">Packages</a>
+      <a href="#contact">Book a Trip</a>
+    </nav>
+    <a href="#contact" class="btn btn-small">Get a Quote</a>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">Tailored Journeys Worldwide</p>
+      <h1>Explore the World with a Dedicated Travel Agent</h1>
+      <p>
+        From boutique island escapes to guided mountain treks, we plan every
+        flight, stay, and itinerary so you can travel stress-free.
+      </p>
+      <div class="hero-actions">
+        <a href="#packages" class="btn btn-primary">View Packages</a>
+        <a href="#destinations" class="btn btn-outline">Popular Spots</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Destinations -->
+  <section id="destinations" class="section">
+    <div class="section-heading">
+      <h2>Featured Destinations</h2>
+      <p>Handpicked places our travelers love most right now.</p>
+    </div>
+
+    <div class="card-grid">
+      <article class="card">
+        <div class="card-banner banner-kyoto">Kyoto</div>
+        <div class="card-body">
+          <h3>Kyoto, Japan</h3>
+          <p> tranquil bamboo groves, historic shrines, and seasonal culinary tours.</p>
+          <span class="tag">Cultural &amp; Food</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-banner banner-amalfi">Amalfi</div>
+        <div class="card-body">
+          <h3>Amalfi Coast, Italy</h3>
+          <p>Cliffside coastal towns, scenic ferry hops, and Mediterranean views.</p>
+          <span class="tag">Coastal &amp; Leisure</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-banner banner-banff">Banff</div>
+        <div class="card-body">
+          <h3>Banff, Canada</h3>
+          <p>Turquoise glacial lakes, alpine trails, and cozy mountain lodges.</p>
+          <span class="tag">Nature &amp; Adventure</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Travel Packages -->
+  <section id="packages" class="section section-muted">
+    <div class="section-heading">
+      <h2>Curated Packages</h2>
+      <p>Transparent starting rates with personal agent support included.</p>
+    </div>
+
+    <div class="package-list">
+      <div class="package-item">
+        <div>
+          <h3>7-Day Classic Kyoto Escape</h3>
+          <p>Boutique ryokan stay, rail pass guidance, and private walking tour.</p>
+        </div>
+        <div class="package-meta">
+          <span class="price">RS 60000</span>
+          <a href="#contact" class="btn btn-primary">Inquire</a>
+        </div>
+      </div>
+
+      <div class="package-item">
+        <div>
+          <h3>6-Day Amalfi &amp; Capri Getaway</h3>
+          <p>Sea-view hotel, coastal boat excursion, and airport transfers.</p>
+        </div>
+        <div class="package-meta">
+          <span class="price">RS 50000</span>
+          <a href="#contact" class="btn btn-primary">Inquire</a>
+        </div>
+      </div>
+
+      <div class="package-item">
+        <div>
+          <h3>5-Day Rockies &amp; Lakes Retreat</h3>
+          <p>Mountain lodge accommodation, guided day hikes, and park passes.</p>
+        </div>
+        <div class="package-meta">
+          <span class="price">RS 45000</span>
+          <a href="#contact" class="btn btn-primary">Inquire</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trip Inquiry Form -->
+  <section id="contact" class="section">
+    <div class="section-heading">
+      <h2>Start Planning With an Agent</h2>
+      <p>Share your dates and preferences—we will send a custom itinerary.</p>
+    </div>
+
+    <form class="inquiry-form" action="#" method="get">
+      <div class="form-row">
+        <label>
+          Full Name
+          <input type="text" name="name" placeholder="Alex Rivera" required />
+        </label>
+        <label>
+          Email Address
+          <input type="email" name="email" placeholder="alex@example.com" required />
+        </label>
+      </div>
+
+      <div class="form-row">
+        <label>
+          Destination
+          <select name="destination">
+            <option value="kyoto">Kyoto, Japan</option>
+            <option value="amalfi">Amalfi Coast, Italy</option>
+            <option value="banff">Banff, Canada</option>
+            <option value="custom">Custom Request</option>
+          </select>
+        </label>
+        <label>
+          Departure Date
+          <input type="date" name="departure_date" />
+        </label>
+      </div>
+
+      <label>
+        Trip Notes &amp; Traveler Count
+        <textarea
+          name="notes"
+          rows="4"
+          placeholder="2 adults, looking for direct flights and mid-range hotels..."
+        ></textarea>
+      </label>
+
+      <button type="submit" class="btn btn-primary btn-full">
+        Request Free Itinerary
+      </button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 Horizon Voyages. All rights reserved.</p>
+  </footer>
+</body>
+</html>
