@@ -1,0 +1,55 @@
+/* Teacher Format page. Uses the checker.css dark theme; only tr- classes live here. */
+.tr-shell { max-width: 980px; padding-top: 3.5rem; padding-bottom: 4rem; }
+.tr-header h1 { color: #f5f5f7; font-size: clamp(2.1rem, 5vw, 3.4rem); font-weight: 750; letter-spacing: -0.05em; line-height: 1.1; margin: 0 0 1rem; }
+.tr-header h1 span { display: block; color: #a1a1aa; }
+.tr-subtitle { color: #a1a1aa; font-size: 1.05rem; line-height: 1.7; max-width: 680px; margin: 0; }
+.tr-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 1.5rem 0 0; }
+.tr-steps li { color: #a1a1aa; border: 1px solid #353540; padding: 0.4rem 0.8rem; border-radius: 999px; font-size: 0.8rem; }
+.tr-steps li.is-current { color: #f5f5f7; border-color: #6366f1; background: #34345e; }
+.tr-saved { margin: 1.5rem 0 0; }
+
+.tr-card { background: #18181f; border: 1px solid #353540; border-radius: 24px; padding: clamp(1.25rem, 3vw, 2rem); margin-top: 1.5rem; box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3); }
+.tr-card-heading { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.25rem; }
+.tr-card h2 { color: #f5f5f7; font-size: 1.3rem; font-weight: 700; margin: 0 0 0.25rem; }
+.tr-step-number { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 12px; color: #c7d2fe; background: #292944; font-size: 0.8rem; font-weight: 800; }
+.tr-muted, .tr-hint { color: #a1a1aa; font-size: 0.9rem; line-height: 1.6; margin: 0; overflow-wrap: anywhere; }
+.tr-hint { font-weight: 400; font-size: 0.8rem; margin-left: 0.35rem; }
+
+.tr-upload { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; min-height: 150px; padding: 1.25rem; text-align: center; border: 1px dashed #6366f1; border-radius: 16px; background: rgba(99, 102, 241, 0.06); color: #f5f5f7; cursor: pointer; transition: background 0.2s; }
+.tr-upload:hover { background: rgba(99, 102, 241, 0.12); }
+.tr-upload input { max-width: 100%; margin-top: 0.5rem; color: #a1a1aa; font-size: 0.85rem; }
+
+.tr-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1rem; margin-top: 1.25rem; }
+.tr-button { min-height: 46px; padding: 0 1.25rem; border-radius: 12px; font-weight: 650; }
+.tr-button:disabled { opacity: 0.55; cursor: not-allowed; }
+.tr-quiet { min-height: 46px; padding: 0 1.1rem; border-radius: 12px; border: 1px solid #444450; background: #232330; color: #e4e4ec; font-weight: 600; cursor: pointer; }
+.tr-quiet:hover { background: #2c2c3a; }
+.tr-link { color: #c7d2fe; font-size: 0.9rem; }
+.tr-link:hover { color: #ffffff; }
+.tr-status { min-height: 1.4em; margin: 0.9rem 0 0; color: #c7d2fe; line-height: 1.6; overflow-wrap: anywhere; }
+.tr-status.is-error { color: #fda4af; }
+
+.tr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1.25rem; }
+.tr-field { min-width: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+.tr-field > label:first-child { color: #e5e7eb; font-size: 0.9rem; font-weight: 600; }
+.tr-field input:not([type="checkbox"]), .tr-field select, .tr-field textarea {
+    width: 100%; min-width: 0; color: #f5f5f7; background: #101016; border: 1px solid #444450;
+    border-radius: 10px; padding: 0.7rem 0.8rem; font: inherit; font-size: 0.95rem;
+}
+.tr-field textarea { resize: vertical; line-height: 1.5; }
+.tr-field select option { background: #101016; }
+.tr-field input:focus, .tr-field select:focus, .tr-field textarea:focus { outline: none; border-color: #a5b4fc; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); }
+.tr-field .is-found { border-color: #6366f1; }
+.tr-span-2 { grid-column: span 2; }
+.tr-check { display: flex; align-items: center; gap: 0.55rem; color: #c4c4cf; font-size: 0.9rem; cursor: pointer; }
+.tr-check input { width: 1.05rem; height: 1.05rem; accent-color: #818cf8; }
+.tr-save-row { border-top: 1px solid #353540; padding-top: 1.25rem; margin-top: 1.5rem; }
+.tr-privacy { color: #8b8b98; font-size: 0.85rem; line-height: 1.65; margin: 1.5rem 0.25rem 0; }
+
+@media (max-width: 650px) {
+    .tr-shell { padding-top: 2rem; }
+    .tr-grid { grid-template-columns: 1fr; }
+    .tr-span-2 { grid-column: auto; }
+    .tr-card-heading { flex-direction: column; gap: 0.6rem; }
+    .tr-actions > * { width: 100%; text-align: center; }
+}
