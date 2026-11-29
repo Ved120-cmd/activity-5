@@ -1,0 +1,143 @@
+{
+  "passed": 17,
+  "total": 17,
+  "page_errors": [],
+  "tests": [
+    {
+      "id": "T01",
+      "name": "Sign-up blocks emails that aren't student emails",
+      "steps": "Enter ritesh@gmail.com, then ritesh@pict.edu, and press Send code each time",
+      "expected": "Error asking for the @ms.pict.edu student email. No code is sent.",
+      "actual": "Both ritesh@gmail.com and ritesh@pict.edu stayed on the email step with: \"Use your college email ending in @ms.pict.edu. Personal emails like Gmail can't join.\"",
+      "result": "Pass"
+    },
+    {
+      "id": "T02",
+      "name": "Wrong one-time code is rejected",
+      "steps": "Enter ritesh.gurdham@ms.pict.edu, then type a wrong 6-digit code",
+      "expected": "Error message. The account is not created.",
+      "actual": "Code step opened. Wrong code 111111 rejected with: \"That code doesn't match. Check it and try again.\"",
+      "result": "Pass"
+    },
+    {
+      "id": "T03",
+      "name": "Sign-up with the right code",
+      "steps": "Enter the code shown, then name, branch Computer, FY, Semester 1",
+      "expected": "Account is created and the home page greets the student",
+      "actual": "Account created. Home page says \"Hi Ritesh, what do you need this semester?\"",
+      "result": "Pass"
+    },
+    {
+      "id": "T04",
+      "name": "Home shows books for the student's semester",
+      "steps": "Look at the For your semester section",
+      "expected": "Only First year, Semester 1 items (or items for any year)",
+      "actual": "4 books shown, all for First year, Sem 1 (or any year)",
+      "result": "Pass"
+    },
+    {
+      "id": "T05",
+      "name": "Search by author",
+      "steps": "Type kanetkar in the home search box and press Search",
+      "expected": "Browse page lists Let Us C by Yashavant Kanetkar",
+      "actual": "1 listing for “kanetkar”: Let Us C",
+      "result": "Pass"
+    },
+    {
+      "id": "T06",
+      "name": "Filters by year, semester and condition",
+      "steps": "Clear the search, choose First year, Semester 1, condition Good",
+      "expected": "Only matching listings remain and the count updates",
+      "actual": "4 listings, all graded Good and for First year Sem 1 (or any year)",
+      "result": "Pass"
+    },
+    {
+      "id": "T07",
+      "name": "Sell form checks the details",
+      "steps": "Open Sell a book, type a wrong ISBN (9780306406158), leave the rest empty, press Publish",
+      "expected": "Listing is not published. Each problem is explained next to its field.",
+      "actual": "Not published. \"4 things need fixing before you can publish.\" Errors shown for title, ISBN, subject and price.",
+      "result": "Pass"
+    },
+    {
+      "id": "T08",
+      "name": "List a book for sale with a photo",
+      "steps": "Type Engineering Drawing (author and subject fill in), condition Fair, ₹260 negotiable, add a photo, Publish",
+      "expected": "Book page opens with the photo, price and details",
+      "actual": "Listing is live at #book-b102 with the photo, \"₹260 Price is negotiable\"",
+      "result": "Pass"
+    },
+    {
+      "id": "T09",
+      "name": "New listing can be found by search",
+      "steps": "Clear filters, search drawing",
+      "expected": "The new Engineering Drawing listing appears first",
+      "actual": "3 listings for “drawing”. Newest first: Engineering Drawing, Basic Electrical Engineering, Mini drafter and drawing kit",
+      "result": "Pass"
+    },
+    {
+      "id": "T10",
+      "name": "Book page shows trust information",
+      "steps": "Open Concepts of Modern Physics",
+      "expected": "Condition meaning, verified seller badge and safety tips are visible",
+      "actual": "Condition explained (\"No marks or highlights, tight binding, cover looks new.\"), Verified student badge and 4 safety tips shown",
+      "result": "Pass"
+    },
+    {
+      "id": "T11",
+      "name": "Chat with the seller and make an offer",
+      "steps": "Open Let Us C (₹180), Chat with Aditi, tap Is the price negotiable?, offer ₹160",
+      "expected": "Messages appear in order and the sample seller answers",
+      "actual": "Messages sent. Seller (demo) replied \"A little, yes. Make me an offer.\" and then \"₹160 is fine. Let's meet at the library reading hall.\"",
+      "result": "Pass"
+    },
+    {
+      "id": "T12",
+      "name": "Swap listing shows what the seller wants",
+      "steps": "Open Basic Electrical Engineering (a swap listing)",
+      "expected": "Swap label and the book wanted in exchange",
+      "actual": "Shows \"Swap for Engineering Drawing by N. D. Bhatt\"",
+      "result": "Pass"
+    },
+    {
+      "id": "T13",
+      "name": "Report a listing",
+      "steps": "Open Higher Engineering Mathematics, Report this listing, choose a reason, Send report",
+      "expected": "Confirmation that the report was sent",
+      "actual": "You reported this listing. Our team will review it.",
+      "result": "Pass"
+    },
+    {
+      "id": "T14",
+      "name": "Mark a book as sold",
+      "steps": "Open my Engineering Drawing listing, press Mark as sold, then search for it",
+      "expected": "Listing shows Sold and is hidden from search",
+      "actual": "Marked \"Sold\". It no longer shows in search. My books: 0 active, 1 done",
+      "result": "Pass"
+    },
+    {
+      "id": "T15",
+      "name": "Data is kept after a reload",
+      "steps": "Reload the page",
+      "expected": "Still logged in, and listings and chats are still there",
+      "actual": "After reload: still logged in (\"Hi Ritesh, what do you need this semester?\"), 1 chat and the sold listing kept",
+      "result": "Pass"
+    },
+    {
+      "id": "T16",
+      "name": "Works on a phone screen",
+      "steps": "Open the main pages at phone width",
+      "expected": "Pages fit the screen width with no sideways scrolling",
+      "actual": "No sideways scrolling on 6 pages at phone width (home, browse, sell, book, chats, my books)",
+      "result": "Pass"
+    },
+    {
+      "id": "T17",
+      "name": "Log out and log back in",
+      "steps": "Log out from My books, then sign in again with the same email",
+      "expected": "Goes straight to the home page without asking for the profile again",
+      "actual": "Logged out, then back in with a new code and saw \"Welcome back, Ritesh.\" No profile step the second time.",
+      "result": "Pass"
+    }
+  ]
+}
