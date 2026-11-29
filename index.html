@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KitLoop — a student-to-student marketplace for buying, selling and exchanging academic kits.">
+  <title>KitLoop | Student Kit Exchange</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="KitLoop home">
+      <span class="brand-mark">↻</span>
+      <span><strong>KitLoop</strong><small>Student Kit Exchange</small></span>
+    </a>
+    <nav>
+      <a href="#browse">Browse</a>
+      <a href="#how">How it works</a>
+      <a href="#about">About</a>
+    </nav>
+    <button class="button button-dark" id="sellTop">＋ List an item</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">THE STUDENT-TO-STUDENT MARKETPLACE</span>
+        <h1>Your next semester,<br><em>at a lower cost.</em></h1>
+        <p>Buy, sell or exchange academic kits and study materials with fellow students. Give useful items a second life.</p>
+        <div class="hero-actions">
+          <a class="button button-green" href="#browse">Explore listings <span>→</span></a>
+          <button class="button button-outline" id="sellHero">Sell your kit</button>
+        </div>
+        <div class="hero-note"><span class="live-dot"></span> A concept prototype for a campus marketplace</div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of academic supplies">
+        <div class="art-card card-one"><span>📐</span><b>Drawing kit</b><small>Ready for reuse</small></div>
+        <div class="art-card card-two"><span>⚙️</span><b>Mechanics kit</b><small>Find it for less</small></div>
+        <div class="art-circle">↻</div>
+        <div class="art-caption">BUY · SELL · EXCHANGE</div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Marketplace benefits">
+      <div><strong>01</strong><span>Save money</span></div>
+      <div><strong>02</strong><span>Reuse materials</span></div>
+      <div><strong>03</strong><span>Connect students</span></div>
+    </section>
+
+    <section class="section" id="browse">
+      <div class="section-heading">
+        <div><span class="eyebrow">FIND WHAT YOU NEED</span><h2>Browse categories</h2></div>
+        <p>Academic essentials, listed by students.</p>
+      </div>
+      <div class="category-grid">
+        <button class="category active" data-category="All"><span class="category-icon blue">⚙</span><b>All items</b><small>Explore everything</small></button>
+        <button class="category" data-category="Mechanics"><span class="category-icon peach">⛭</span><b>Mechanics kits</b><small>Practical equipment</small></button>
+        <button class="category" data-category="Drawing"><span class="category-icon lilac">📐</span><b>Drawing kits</b><small>Instruments & tools</small></button>
+        <button class="category" data-category="Robotics"><span class="category-icon mint">🤖</span><b>Robotics kits</b><small>Components & parts</small></button>
+        <button class="category" data-category="Books"><span class="category-icon yellow">📚</span><b>Books & notes</b><small>Learning resources</small></button>
+      </div>
+    </section>
+
+    <section class="section listings-section">
+      <div class="section-heading listing-heading">
+        <div><span class="eyebrow">SECOND LIFE FOR STUDY MATERIALS</span><h2 id="listingTitle">Recently listed</h2></div>
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search items..." aria-label="Search items"></label>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>No items match your search. Try another keyword or category.</p>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="section-heading"><div><span class="eyebrow">SIMPLE & STUDENT-FRIENDLY</span><h2>How KitLoop works</h2></div></div>
+      <div class="steps">
+        <article><span>1</span><h3>Find an item</h3><p>Search by category or item name to find the academic material you need.</p></article>
+        <article><span>2</span><h3>Contact the student</h3><p>Check the item's condition and connect with its student owner.</p></article>
+        <article><span>3</span><h3>Meet & exchange</h3><p>Arrange a safe campus handover and give the item another semester of use.</p></article>
+      </div>
+    </section>
+
+    <section class="cta" id="about">
+      <div><span class="eyebrow">DON'T LET USEFUL KITS SIT UNUSED</span><h2>Have something to pass on?</h2><p>List your unused academic materials and help another student spend less.</p></div>
+      <button class="button button-light" id="sellBottom">＋ List an item</button>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">↻</span><span><strong>KitLoop</strong><small>Student Kit Exchange</small></span></a><p>Concept prototype · Built for a CSI Club activity</p><span>Buy. Sell. Exchange. Reuse.</span></footer>
+
+  <dialog id="listingDialog">
+    <form method="dialog" id="listingForm">
+      <button class="dialog-close" aria-label="Close">×</button>
+      <span class="eyebrow">DEMO INTERACTION</span>
+      <h2>List your item</h2>
+      <p class="dialog-intro">This form demonstrates the proposed listing flow. It does not publish data to a server.</p>
+      <label>Item name<input required name="item" placeholder="e.g. Engineering Drawing Kit"></label>
+      <label>Category<select name="category"><option>Drawing</option><option>Mechanics</option><option>Robotics</option><option>Books</option></select></label>
+      <label>Expected price (₹)<input required name="price" type="number" min="0" placeholder="e.g. 250"></label>
+      <label>Condition<select name="condition"><option>Good</option><option>Like new</option><option>Used</option></select></label>
+      <button class="button button-green submit-button" type="submit">Preview listing</button>
+      <p class="form-message" id="formMessage" role="status"></p>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
