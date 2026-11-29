@@ -1,0 +1,135 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: white;
+    color: #222;
+}
+
+header {
+    background: blue;
+    color: white;
+    padding: 18px 72px;
+}
+
+header h1 {
+    margin: 0 6px;
+    font-size: 25px;
+}
+
+header p {
+    margin: 0;
+    color: white;
+}
+
+nav {
+    background: white;
+    padding: 12px 72px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    border-bottom: 2px dashed black;
+}
+
+button {
+    border: 0;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    background: blue;
+    color: white;
+    font-size: 14px;
+}
+
+button:hover {
+    background: blueviolet;
+}
+
+main {
+    width: 86%;
+    max-width: 1050px;
+    margin: 35px auto;
+    text-align: center;
+    display: flex;
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 7px black;
+}
+
+h2 {
+    margin-top: 0;
+    color: rgb(63, 63, 145);
+}
+
+label {
+    display: block;
+    margin: 13px 0 6px;
+    font-weight: bold;
+}
+
+input,select,textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    font: inherit;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.hidden {
+    display: none;
+}
+
+.note {
+    color: #626b78;
+    font-size: 13px;
+}
+
+.message {
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.complaint {
+    border: 1px solid #ddd;
+    padding: 14px;
+    border-radius: 6px;
+    margin: 12px 0;
+}
+
+.complaint h3 {
+    margin: 0 0 8px;
+}
+
+.status {
+    display: inline-block;
+    background: #fff0c2;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.small-image {
+    max-width: 150px;
+    display: block;
+    margin-top: 8px;
+}
