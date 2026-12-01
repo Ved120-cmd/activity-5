@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CineVerse - Movie Ticket Booking</title>
+
+    <!-- Connecting CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <h1>CineVerse</h1>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#movies">Movies</a>
+            <a href="#offers">Offers</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+
+    <!-- Home Section -->
+    <section id="home">
+        <h2>Welcome to CineVerse</h2>
+
+        <p>
+            Book your favourite movie tickets
+            quickly and easily!
+        </p>
+
+        <a href="#movies">
+            <button>Explore Movies</button>
+        </a>
+    </section>
+
+
+    <!-- Search Section -->
+    <section id="search">
+        <h2>Find Your Movie</h2>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search for movies..."
+        >
+
+        <button>Search</button>
+    </section>
+
+
+    <!-- Movies Section -->
+    <section id="movies">
+
+        <h2>Now Showing</h2>
+
+        <div class="movie-container">
+
+            <!-- Movie 1 -->
+            <div class="movie-card">
+                <img src="https://placehold.co/250x350?text=Movie+1"
+                     alt="Movie 1 Poster">
+
+                <h3>Movie One</h3>
+
+                <p>Action | 2h 30min</p>
+
+                <p>Rating: 8.5/10</p>
+
+                <button>Book Tickets</button>
+            </div>
+
+
+            <!-- Movie 2 -->
+            <div class="movie-card">
+                <img src="https://placehold.co/250x350?text=Movie+2"
+                     alt="Movie 2 Poster">
+
+                <h3>Movie Two</h3>
+
+                <p>Comedy | 2h 10min</p>
+
+                <p>Rating: 8.0/10</p>
+
+                <button>Book Tickets</button>
+            </div>
+
+
+            <!-- Movie 3 -->
+            <div class="movie-card">
+                <img src="https://placehold.co/250x350?text=Movie+3"
+                     alt="Movie 3 Poster">
+
+                <h3>Movie Three</h3>
+
+                <p>Thriller | 2h 20min</p>
+
+                <p>Rating: 9.0/10</p>
+
+                <button>Book Tickets</button>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Offers Section -->
+    <section id="offers">
+
+        <h2>Special Offers</h2>
+
+        <p>
+            Get exciting discounts on your
+            movie ticket bookings!
+        </p>
+
+        <p>Use Coupon Code: CINE20</p>
+
+    </section>
+
+
+    <!-- Booking Section -->
+    <section id="booking">
+
+        <h2>Book Your Tickets</h2>
+
+        <form>
+
+            <label for="movie">Select Movie:</label>
+
+            <select id="movie" name="movie">
+                <option>Movie One</option>
+                <option>Movie Two</option>
+                <option>Movie Three</option>
+            </select>
+
+
+            <br><br>
+
+            <label for="date">Select Date:</label>
+
+            <input type="date" id="date" name="date">
+
+
+            <br><br>
+
+            <label for="time">Select Showtime:</label>
+
+            <select id="time" name="time">
+                <option>10:00 AM</option>
+                <option>1:00 PM</option>
+                <option>4:00 PM</option>
+                <option>7:00 PM</option>
+            </select>
+
+
+            <br><br>
+
+            <label for="seats">Number of Seats:</label>
+
+            <input
+                type="number"
+                id="seats"
+                name="seats"
+                min="1"
+                max="10"
+            >
+
+
+            <br><br>
+
+            <button type="submit">Confirm Booking</button>
+
+        </form>
+
+    </section>
+
+
+    <!-- Footer Section -->
+    <footer id="contact">
+
+        <h3>CineVerse</h3>
+
+        <p>Your favourite movie booking platform.</p>
+
+        <p>Email: support@cineverse.com</p>
+
+        <p>©️ 2026 CineVerse. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <!-- Connecting JavaScript file -->
+    <script src="script.js"></script>
+
+</body>
+</html>
