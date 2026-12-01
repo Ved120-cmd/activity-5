@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KitLoop – Buy. Sell. Exchange. Reuse.</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ee;--surface:#fff;--ink:#14213d;--muted:#5b6478;--line:#d9d6ca;--accent:#f2b705;--accent-ink:#14213d;--blue:#2447b8;--ok:#1f7a4d;--grid:rgba(36,71,184,.07);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1626;--surface:#18213a;--ink:#eef1f8;--muted:#a3adc4;--line:#2c3856;--blue:#8fa8ff;--ok:#5fd39a;--grid:rgba(143,168,255,.08)}}
+:root[data-theme="dark"]{--bg:#0f1626;--surface:#18213a;--ink:#eef1f8;--muted:#a3adc4;--line:#2c3856;--blue:#8fa8ff;--ok:#5fd39a;--grid:rgba(143,168,255,.08)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.5;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.1}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.5rem;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border:5px solid var(--blue);border-right-color:var(--accent);border-radius:50%;display:inline-block}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+.btn{border:2px solid var(--ink);background:var(--surface);border-radius:10px;padding:9px 16px;cursor:pointer;font-weight:700}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent-ink)}
+.btn.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.hero{padding:34px 0 18px}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:800;max-width:14ch}
+.hero p{color:var(--muted);max-width:52ch;font-size:1.05rem}
+.tag{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:2px 10px;border-radius:6px;font-weight:700;margin-top:8px}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:18px 0 10px}
+.controls input,.controls select,.f input,.f select,.f textarea{width:100%;padding:11px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--surface)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{border:2px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding-bottom:40px}
+.card{background:var(--surface);border:2px solid var(--ink);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column}
+.card:hover{box-shadow:5px 5px 0 var(--accent)}
+.pic{height:110px;display:grid;place-items:center;font-size:3rem;border-bottom:2px solid var(--ink)}
+.card .b{padding:12px 14px;display:grid;gap:4px}
+.price{font-family:"Bricolage Grotesque",sans-serif;font-size:1.3rem;font-weight:800}
+.sm{color:var(--muted);font-size:.88rem}
+.st{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:6px;border:1.5px solid currentColor}
+.st.Available{color:var(--ok)}.st.Reserved{color:#b7791f}.st.Sold,.st.Exchanged{color:var(--muted)}
+.empty{grid-column:1/-1;padding:30px;border:2px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted)}
+.panel{background:var(--surface);border:2px solid var(--ink);border-radius:14px;padding:20px;max-width:560px;margin-bottom:40px}
+.f{display:grid;gap:12px}.f label{display:grid;gap:4px;font-weight:500}
+dialog{border:2px solid var(--ink);border-radius:16px;background:var(--surface);color:var(--ink);padding:0;width:min(520px,94vw)}
+dialog::backdrop{background:rgba(10,15,30,.55)}
+.dlg{padding:20px;display:grid;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.req{border:2px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--surface)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+#toast.on{opacity:1}
+.note{font-size:.85rem;color:var(--muted);padding:0 0 28px}
+@media(max-width:640px){.controls{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo"><i aria-hidden="true"></i>KitLoop</div>
+  <nav aria-label="Main">
+    <button class="btn tab" data-v="buy" aria-pressed="true">Browse</button>
+    <button class="btn tab" data-v="sell" aria-pressed="false">Sell an item</button>
+    <button class="btn tab" data-v="req" aria-pressed="false">My requests <span id="rc">(0)</span></button>
+  </nav>
+</header>
+
+<section id="buy">
+  <div class="hero">
+    <h1>Pass your kit on. Pick the next one up.</h1>
+    <p>Used mechanics, robotics and drawing kits from seniors at your college, at student prices.</p>
+    <span class="tag">Buy. Sell. Exchange. Reuse.</span>
+  </div>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search kits, e.g. drafter or Arduino" aria-label="Search items">
+    <select id="sem" aria-label="Semester"><option value="">All semesters</option><option>Even semester</option><option>Odd semester</option></select>
+    <select id="sort" aria-label="Sort"><option value="">Sort: newest</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="sell" hidden>
+  <h2 style="margin:24px 0 14px">List an item</h2>
+  <form class="panel f" id="sf">
+    <label>Item name<input name="name" required placeholder="Mini drafter"></label>
+    <label>Category<select name="cat" id="catSel"></select></label>
+    <label>Semester<select name="sem"><option>Even semester</option><option>Odd semester</option></select></label>
+    <label>Condition<select name="cond"><option>Like new</option><option>Good</option><option>Fair</option></select></label>
+    <label>Expected price (₹)<input name="price" type="number" min="0" required placeholder="250"></label>
+    <label>Description<textarea name="desc" rows="3" placeholder="What is included? Any wear or missing parts?"></textarea></label>
+    <label>Your name<input name="seller" required placeholder="Your name and year, e.g. Riya, SE"></label>
+    <button class="btn pri" type="submit">List item</button>
+    <span class="sm">Photo upload and college email check come with the real backend.</span>
+  </form>
+</section>
+
+<section id="req" hidden>
+  <h2 style="margin:24px 0 14px">My requests</h2>
+  <div id="rl" style="max-width:560px"></div>
+</section>
+
+<p class="note">Prototype: listings and messages live in this page only and reset on refresh. No real login, database or payments yet.</p>
+</div>
+
+<dialog id="dlg" aria-labelledby="dt"><div class="dlg" id="dbody"></div></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+var CATS=["Mechanics Kits","Robotics Kits","Engineering Drawing","Electronic Components","Academic Books","Other"];
+var ICON={"Mechanics Kits":"⚙️","Robotics Kits":"🤖","Engineering Drawing":"📐","Electronic Components":"🔌","Academic Books":"📚","Other":"🧰"};
+var TINT={"Mechanics Kits":"#cfe3ff","Robotics Kits":"#d8f3dc","Engineering Drawing":"#ffe9a8","Electronic Components":"#ffd9d0","Academic Books":"#e6dcff","Other":"#e4e4e4"};
+var items=[
+{id:1,name:"Engineering Drawing instrument box",cat:"Engineering Drawing",sem:"Odd semester",cond:"Good",price:300,seller:"Aarav, SE",status:"Available",desc:"Compass, divider, scales and set squares. All parts present."},
+{id:2,name:"Mini drafter with drawing board",cat:"Engineering Drawing",sem:"Odd semester",cond:"Like new",price:450,seller:"Sneha, SE",status:"Available",desc:"Used for one semester. Board has no cracks."},
+{id:3,name:"Mechanics practical kit",cat:"Mechanics Kits",sem:"Even semester",cond:"Good",price:600,seller:"Rohan, SE",status:"Available",desc:"Gear and pulley sets with the practical manual."},
+{id:4,name:"Robotics starter kit",cat:"Robotics Kits",sem:"Even semester",cond:"Fair",price:900,seller:"Meera, SE",status:"Reserved",desc:"Motors, sensors and chassis. One wheel is worn."},
+{id:5,name:"Arduino Uno + sensor pack",cat:"Electronic Components",sem:"Even semester",cond:"Like new",price:700,seller:"Kabir, TE",status:"Available",desc:"Uno board, ultrasonic, IR and temperature sensors."},
+{id:6,name:"Basic Mechanical Engineering textbook",cat:"Academic Books",sem:"Even semester",cond:"Good",price:180,seller:"Isha, SE",status:"Available",desc:"Light highlighting in chapters 1 to 3."},
+{id:7,name:"Set squares and scale set",cat:"Engineering Drawing",sem:"Odd semester",cond:"Fair",price:90,seller:"Dev, SE",status:"Sold",desc:"Two set squares and a 30 cm scale."},
+{id:8,name:"Breadboard and jumper wires",cat:"Electronic Components",sem:"Even semester",cond:"Good",price:120,seller:"Tara, TE",status:"Available",desc:"Full-size breadboard with about 60 jumper wires."}
+];
+var reqs=[],cat="",nextId=9;
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(m){var t=$("#toast");t.textContent=m;t.className="on";setTimeout(function(){t.className=""},2200)}
+
+function chips(){
+  var h=["All"].concat(CATS).map(function(c){var v=c==="All"?"":c;return '<button class="chip" data-c="'+esc(v)+'" aria-pressed="'+(cat===v)+'">'+esc(c)+'</button>'}).join("");
+  $("#chips").innerHTML=h;
+}
+function render(){
+  var q=$("#q").value.toLowerCase(),sem=$("#sem").value,so=$("#sort").value;
+  var l=items.filter(function(i){return (!cat||i.cat===cat)&&(!sem||i.sem===sem)&&(i.name+" "+i.desc+" "+i.cat).toLowerCase().indexOf(q)>-1});
+  if(so==="lo")l.sort(function(a,b){return a.price-b.price});
+  if(so==="hi")l.sort(function(a,b){return b.price-a.price});
+  if(!so)l.sort(function(a,b){return b.id-a.id});
+  $("#grid").innerHTML=l.length?l.map(function(i){
+    return '<button class="card" data-id="'+i.id+'"><div class="pic" style="background:'+TINT[i.cat]+'">'+ICON[i.cat]+'</div><div class="b"><strong>'+esc(i.name)+'</strong><span class="price">₹'+i.price+'</span><span class="sm">'+esc(i.cond)+' · '+esc(i.sem)+'</span><span><span class="st '+i.status+'">'+i.status+'</span></span></div></button>'
+  }).join(""):'<div class="empty">No items match. Clear the filters or list your own item.</div>';
+}
+function open(id){
+  var i=items.filter(function(x){return x.id===id})[0];
+  var ok=i.status==="Available";
+  $("#dbody").innerHTML='<h3 id="dt">'+esc(i.name)+'</h3><div class="pic" style="background:'+TINT[i.cat]+';border:2px solid var(--ink);border-radius:12px">'+ICON[i.cat]+'</div>'
+  +'<div class="price">₹'+i.price+' <span class="st '+i.status+'">'+i.status+'</span></div>'
+  +'<p style="margin:0">'+esc(i.desc)+'</p><div class="sm">'+esc(i.cat)+' · '+esc(i.sem)+' · Condition: '+esc(i.cond)+'<br>Seller: '+esc(i.seller)+'</div>'
+  +'<div class="f" id="act"></div>'
+  +'<div class="row"><button class="btn pri" id="b1"'+(ok?'':' disabled')+'>Contact seller</button><button class="btn" id="b2"'+(ok?'':' disabled')+'>Request exchange</button><button class="btn" id="bc">Close</button></div>'
+  +(ok?'':'<span class="sm">This item is not available right now.</span>');
+  $("#dlg").showModal();
+  $("#bc").onclick=function(){$("#dlg").close()};
+  $("#b1").onclick=function(){form(i,"Message to seller","Hi, is this still available? Can we meet on campus?","Send message","Message")};
+  $("#b2").onclick=function(){form(i,"What will you offer in exchange?","I have a Mechanics kit in good condition.","Send exchange request","Exchange request")};
+}
+function form(i,lab,ph,btn,type){
+  $("#act").innerHTML='<label>'+lab+'<textarea id="mt" rows="3">'+ph+'</textarea></label><button class="btn pri" id="go">'+btn+'</button>';
+  $("#mt").focus();
+  $("#go").onclick=function(){
+    reqs.unshift({type:type,item:i.name,seller:i.seller,text:$("#mt").value,state:"Waiting for reply"});
+    $("#rc").textContent="("+reqs.length+")";$("#dlg").close();toast(type+" sent to "+i.seller)
+  };
+}
+function reqList(){
+  $("#rl").innerHTML=reqs.length?reqs.map(function(r){
+    return '<div class="req"><strong>'+esc(r.type)+': '+esc(r.item)+'</strong><div class="sm">To '+esc(r.seller)+' · '+esc(r.state)+'</div><p style="margin:6px 0 0">'+esc(r.text)+'</p></div>'
+  }).join(""):'<div class="empty">No requests yet. Open an item and choose Contact seller or Request exchange.</div>';
+}
+function view(v){
+  ["buy","sell","req"].forEach(function(s){$("#"+s).hidden=s!==v});
+  document.querySelectorAll(".tab").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===v)});
+  if(v==="req")reqList();
+  window.scrollTo(0,0);
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-v],[data-c],[data-id]");if(!t)return;
+  if(t.dataset.v)view(t.dataset.v);
+  else if(t.dataset.c!==undefined){cat=t.dataset.c;chips();render()}
+  else open(+t.dataset.id)
+});
+["#q","#sem","#sort"].forEach(function(s){$(s).addEventListener("input",render)});
+$("#catSel").innerHTML=CATS.map(function(c){return "<option>"+c+"</option>"}).join("");
+$("#sf").addEventListener("submit",function(e){
+  e.preventDefault();var d=new FormData(e.target);
+  items.push({id:nextId++,name:d.get("name"),cat:d.get("cat"),sem:d.get("sem"),cond:d.get("cond"),price:+d.get("price"),seller:d.get("seller"),status:"Available",desc:d.get("desc")||"No description added."});
+  e.target.reset();render();view("buy");toast("Item listed. It now shows in Browse.")
+});
+chips();render();
+</script>
+</body>
+</html>
