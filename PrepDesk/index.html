@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PrepDesk – Online Exam Prep (Prototype)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="land">
+<header><div class="bar">
+<div class="logo">Prep<span>Desk</span></div>
+<nav id="nav" aria-label="Main">
+<button data-p="login" aria-current="true">Log in</button>
+<button data-p="lectures">Lectures</button>
+<button data-p="tests">Test series</button>
+<button data-p="ranks">Ranks</button>
+<button data-p="scholar">Scholarship</button>
+</nav></div></header>
+
+<main>
+<section id="lectures">
+<h1>Live and recorded lectures</h1>
+<p class="lead">Pick an exam, then choose a lecture to open it in the player.</p>
+<div class="chips" data-for="lec"></div>
+<div class="player" id="player"><div><span class="play"></span><b>Select a lecture</b><span class="meta">Video placeholder – no streaming in this prototype</span></div></div>
+<div class="grid" id="lecList"></div>
+</section>
+
+<section id="tests">
+<h1>Test series</h1>
+<p class="lead">Take a short mock test. Your score is ranked against sample students on the Ranks page.</p>
+<div class="chips" data-for="test"></div>
+<div id="testBox"></div>
+<div class="selftest" id="selftest"></div>
+</section>
+
+<section id="ranks">
+<h1>All-India ranks</h1>
+<p class="lead">Sample leaderboard. Finish a mock test and your name appears here.</p>
+<div class="chips" data-for="rank"></div>
+<div class="card wrap"><table><thead><tr><th>Rank</th><th>Student</th><th>City</th><th>Score</th></tr></thead><tbody id="rankBody"></tbody></table></div>
+<p class="note" id="myRank"></p>
+</section>
+
+<section id="scholar">
+<h1>Scholarship application</h1>
+<p class="lead">Students with strong marks or financial need can apply. Applications are checked in this page only; nothing is sent.</p>
+<form id="sForm" class="card" novalidate>
+<div class="row">
+<div><label for="sn">Full name</label><input id="sn" required autocomplete="name"></div>
+<div><label for="se">Email</label><input id="se" type="email" required autocomplete="email"></div>
+</div>
+<div class="row">
+<div><label for="sx">Target exam</label><select id="sx"></select></div>
+<div><label for="sp">Last exam percentage</label><input id="sp" type="number" min="0" max="100" required></div>
+</div>
+<label for="si">Annual family income (₹)</label><input id="si" type="number" min="0" required>
+<label for="sw">Why do you need this scholarship?</label><textarea id="sw" rows="3" required></textarea>
+<button class="btn" type="submit">Submit application</button>
+<div id="sMsg" role="status"></div>
+</form>
+</section>
+
+<section id="login" class="on">
+<div class="narrow">
+<h1>Welcome to PrepDesk</h1>
+<p class="lead">Design only: this form does not sign anyone in. Use the arrow to go straight to the lectures, tests, ranks and scholarships.</p>
+<form id="lForm" class="card" novalidate>
+<label for="le">Email</label><input id="le" type="email" autocomplete="email">
+<label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password">
+<button class="btn" type="submit" style="width:100%">Log in</button>
+<div id="lMsg" role="status"></div>
+</form>
+<button class="go" id="go" type="button"><span>Explore PrepDesk</span><span class="arrow" aria-hidden="true">→</span></button>
+</div>
+</section>
+</main>
+
+<script src="script.js" defer></script>
+</body>
+</html>
