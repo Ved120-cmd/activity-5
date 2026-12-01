@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transactions</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">Expense<span>Track</span></div>
+        <p class="nav-title">Menu</p>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a class="active" href="transactions.html">Transactions</a>
+        <a href="add-expense.html">Add Expense</a>
+        <a href="budget.html">Budget</a>
+        <a href="reports.html">Reports</a>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>Transactions</h1>
+                <p>View all your income and expenses.</p>
+            </div>
+            <a href="add-expense.html" class="btn">+ Add Transaction</a>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <p>Total Transactions</p>
+                <h2>12</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Income</p>
+                <h2 class="green">₹40,000</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Expenses</p>
+                <h2 class="red">₹15,000</h2>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>All Transactions</h2>
+
+            <table>
+                <tr>
+                    <th>Transaction</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                </tr>
+
+                <tr>
+                    <td>Grocery Shopping</td>
+                    <td>Food</td>
+                    <td>20 Nov 2026</td>
+                    <td><span class="tag red-tag">Expense</span></td>
+                    <td class="red">-₹2,000</td>
+                </tr>
+
+                <tr>
+                    <td>Monthly Salary</td>
+                    <td>Salary</td>
+                    <td>18 Nov 2026</td>
+                    <td><span class="tag">Income</span></td>
+                    <td class="green">+₹40,000</td>
+                </tr>
+
+                <tr>
+                    <td>Movie Tickets</td>
+                    <td>Entertainment</td>
+                    <td>15 Nov 2026</td>
+                    <td><span class="tag red-tag">Expense</span></td>
+                    <td class="red">-₹500</td>
+                </tr>
+
+                <tr>
+                    <td>Electricity Bill</td>
+                    <td>Bills</td>
+                    <td>12 Nov 2026</td>
+                    <td><span class="tag red-tag">Expense</span></td>
+                    <td class="red">-₹1,500</td>
+                </tr>
+
+                <tr>
+                    <td>Freelance Work</td>
+                    <td>Other Income</td>
+                    <td>10 Nov 2026</td>
+                    <td><span class="tag">Income</span></td>
+                    <td class="green">+₹5,000</td>
+                </tr>
+
+            </table>
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>

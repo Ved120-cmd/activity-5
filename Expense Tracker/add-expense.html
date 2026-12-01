@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Expense</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">Expense<span>Track</span></div>
+        <p class="nav-title">Menu</p>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="transactions.html">Transactions</a>
+        <a class="active" href="add-expense.html">Add Expense</a>
+        <a href="budget.html">Budget</a>
+        <a href="reports.html">Reports</a>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>Add Transaction</h1>
+                <p>Enter your income or expense details.</p>
+            </div>
+            <div class="profile">My Account</div>
+        </div>
+
+        <div class="section">
+            <h2>Transaction Details</h2>
+
+            <form action="#" method="get">
+
+                <div class="form-group">
+                    <label>Transaction Type</label>
+                    <select required>
+                        <option value="">Select Type</option>
+                        <option>Income</option>
+                        <option>Expense</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text"
+                           placeholder="Enter description"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Amount (₹)</label>
+                    <input type="number"
+                           placeholder="Enter amount"
+                           min="1"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+                    <select required>
+                        <option value="">Select Category</option>
+                        <option>Food</option>
+                        <option>Shopping</option>
+                        <option>Travel</option>
+                        <option>Entertainment</option>
+                        <option>Bills</option>
+                        <option>Salary</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea placeholder="Add additional notes"></textarea>
+                </div>
+
+                <button type="submit" class="btn">
+                    Save Transaction
+                </button>
+
+                <a href="transactions.html" class="btn">
+                    Cancel
+                </a>
+
+            </form>
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>
