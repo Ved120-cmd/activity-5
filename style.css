@@ -1,0 +1,137 @@
+/* Basic page settings */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+/* Header */
+.header {
+  background: #4f46e5;
+  color: white;
+  padding: 15px 30px;
+}
+
+/* Main content area */
+.container {
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 0 15px;
+}
+
+/* Dashboard cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* Progress bar */
+.progress {
+  background: #e5e7eb;
+  height: 10px;
+  border-radius: 5px;
+  margin: 15px 0;
+}
+
+.progress-fill {
+  background: #22c55e;
+  width: 33%;
+  height: 100%;
+  border-radius: 5px;
+}
+
+/* Two-column layout */
+.layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 15px;
+}
+
+/* White boxes for form, list and timer */
+.box {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+/* Form fields */
+input, select {
+  padding: 8px;
+  margin: 4px 0;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+}
+
+/* Buttons */
+button {
+  background: #4f46e5;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Task list */
+.task {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Priority badges */
+.badge {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.high {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.medium {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.low {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+/* Pomodoro timer */
+.timer {
+  text-align: center;
+}
+
+.time {
+  font-size: 40px;
+  margin: 15px 0;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 15px;
+  color: #6b7280;
+}
+
+/* Phones: stack everything in one column */
+@media (max-width: 700px) {
+  .cards, .layout {
+    grid-template-columns: 1fr;
+  }
+}
