@@ -1,58 +1,68 @@
-const products = [
-  {name:"Engineering Drawing Kit",category:"Drawing",price:250,condition:"Good condition",seller:"Demo student",emoji:"📐",tone:"blue-bg",detail:"A basic drawing instrument set for engineering graphics. Sample listing for demonstration."},
-  {name:"Mechanics Practical Kit",category:"Mechanics",price:400,condition:"Like new",seller:"Demo student",emoji:"⚙️",tone:"peach-bg",detail:"A sample mechanics practical kit. Check the included components with the seller before exchange."},
-  {name:"Arduino Starter Kit",category:"Robotics",price:650,condition:"Used",seller:"Demo student",emoji:"🤖",tone:"lilac-bg",detail:"A sample beginner electronics and robotics kit. Components and condition should be verified."},
-  {name:"Engineering Mathematics Book",category:"Books",price:180,condition:"Good condition",seller:"Demo student",emoji:"📚",tone:"yellow-bg",detail:"A sample academic book listing. Confirm edition and syllabus match before buying."},
-  {name:"Gear & Pulley Set",category:"Mechanics",price:300,condition:"Used",seller:"Demo student",emoji:"⛭",tone:"green-bg",detail:"A sample gear and pulley set for practical learning. Inspect parts before purchase."},
-  {name:"Drawing Board Set",category:"Drawing",price:350,condition:"Good condition",seller:"Demo student",emoji:"📏",tone:"blue-bg",detail:"A sample drawing board and accessories listing."}
-];
-let selectedCategory = "All";
-const grid = document.getElementById("productGrid");
-const search = document.getElementById("searchInput");
-const empty = document.getElementById("emptyState");
+// 1. Our data: a list of items. Each item has a name, category, price and seller.
+    var items = [
+      { name: "Drawing Instrument Box", category: "Drawing Instruments", price: 300, seller: "Aarav" },
+      { name: "Mini Drafter", category: "Drawing Instruments", price: 450, seller: "Sneha" },
+      { name: "Mechanics Practical Kit", category: "Mechanics Kit", price: 600, seller: "Rohan" },
+      { name: "Robotics Starter Kit", category: "Robotics Kit", price: 900, seller: "Meera" },
+      { name: "Basic Mechanical Engineering Book", category: "Books", price: 180, seller: "Isha" }
+    ];
 
-function renderProducts(){
-  const term = search.value.trim().toLowerCase();
-  const visible = products.filter(p => (selectedCategory === "All" || p.category === selectedCategory) &&
-    (p.name.toLowerCase().includes(term) || p.category.toLowerCase().includes(term)));
-  grid.innerHTML = visible.map(p => `
-    <article class="product-card">
-      <div class="product-visual ${p.tone}"><span class="condition">${p.condition}</span>${p.emoji}</div>
-      <div class="product-info">
-        <span class="product-type">${p.category}</span>
-        <h3>${p.name}</h3>
-        <p class="product-meta">Listed by ${p.seller} · Demo listing</p>
-        <div class="product-bottom"><span class="price">₹${p.price}</span><button class="details-button" data-name="${p.name}">View details ↗</button></div>
-      </div>
-    </article>`).join("");
-  empty.hidden = visible.length !== 0;
-  document.getElementById("listingTitle").textContent = selectedCategory === "All" ? "Recently listed" : `${selectedCategory} listings`;
-}
-document.querySelectorAll(".category").forEach(button => button.addEventListener("click", () => {
-  document.querySelectorAll(".category").forEach(b => b.classList.remove("active"));
-  button.classList.add("active");
-  selectedCategory = button.dataset.category;
-  renderProducts();
-}));
-search.addEventListener("input", renderProducts);
+    // 2. Show the items on the page (uses the search text and category)
+    function showItems() {
+      var text = document.getElementById("searchBox").value.toLowerCase();
+      var category = document.getElementById("categoryBox").value;
+      var html = "";
 
-grid.addEventListener("click", event => {
-  const button = event.target.closest(".details-button");
-  if (!button) return;
-  const p = products.find(item => item.name === button.dataset.name);
-  alert(`${p.name}\nPrice: ₹${p.price}\nCondition: ${p.condition}\n\n${p.detail}\n\nDemo only: seller contact and transactions are not connected.`);
-});
+      for (var i = 0; i < items.length; i++) {
+        var item = items[i];
+        var matchesText = item.name.toLowerCase().includes(text);
+        var matchesCategory = (category === "All" || item.category === category);
 
-const dialog = document.getElementById("listingDialog");
-["sellTop","sellHero","sellBottom"].forEach(id => document.getElementById(id).addEventListener("click", () => {
-  document.getElementById("formMessage").textContent = "";
-  dialog.showModal();
-}));
-document.getElementById("listingForm").addEventListener("submit", event => {
-  event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const name = data.get("item");
-  const price = Number(data.get("price"));
-  document.getElementById("formMessage").textContent = `Preview ready: ${name} · ₹${price}. This is a front-end demo; the listing is not saved online.`;
-});
-renderProducts();
+        if (matchesText && matchesCategory) {
+          html += '<div class="card" onclick="openPopup(' + i + ')">' +
+                    '<h3>' + item.name + '</h3>' +
+                    '<p>' + item.category + '</p>' +
+                    '<p class="price">Rs. ' + item.price + '</p>' +
+                  '</div>';
+        }
+      }
+
+      if (html === "") { html = "<p>No items found.</p>"; }
+      document.getElementById("itemList").innerHTML = html;
+    }
+
+    // 3. Open the popup with details of one item
+    function openPopup(index) {
+      var item = items[index];
+      document.getElementById("popupBox").innerHTML =
+        "<h2>" + item.name + "</h2>" +
+        "<p>Category: " + item.category + "</p>" +
+        "<p class='price'>Rs. " + item.price + "</p>" +
+        "<p>Seller: " + item.seller + "</p>" +
+        "<button onclick=\"alert('Message sent to seller (demo only)')\">Contact seller</button> " +
+        "<button onclick=\"alert('Exchange request sent (demo only)')\">Request exchange</button>";
+      document.getElementById("popup").style.display = "block";
+    }
+
+    // 4. Close the popup
+    function closePopup() {
+      document.getElementById("popup").style.display = "none";
+    }
+
+    // 5. Add a new item from the sell form
+    function addItem(event) {
+      event.preventDefault();   // stops the page from reloading
+      items.push({
+        name: document.getElementById("newName").value,
+        category: document.getElementById("newCategory").value,
+        price: document.getElementById("newPrice").value,
+        seller: "You"
+      });
+      event.target.reset();
+      showItems();
+      alert("Item listed!");
+    }
+
+    // 6. Show the items when the page first opens
+    showItems();
+  
