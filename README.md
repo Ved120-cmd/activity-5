@@ -2,7 +2,7 @@
 
 SubmitSafe checks PDF/DOCX assignments in the browser. The current workflow is:
 
-Teacher Format (optional) → Upload original → Validate → Inspect extracted text → Smart Fix Center → Upload revised copy → Compare
+Upload original → Validate → Inspect extracted text → Smart Fix Center → Upload revised copy → Compare
 
 ## Run in VS Code
 
@@ -53,18 +53,18 @@ PASS/FAIL describe completed file checks. Content observations are REVIEW findin
 not confirmed factual errors. Suggestions do not edit files. No fact verification,
 grading, OCR, filename compliance or general formatting verification is claimed.
 
-## Teacher Format (optional)
+## Teacher requirements remain extensible
 
-Open **Teacher Format** (teacher-requirements.html) and upload the format or
-instructions your teacher shared (PDF/DOCX). SubmitSafe reads the rules from it:
-file type, size, pages, words, typed/handwritten, filename, required sections and
-their order, topics and cover page details. You confirm or edit them, then Submit
-checks your assignment against them. The rules stay in this browser tab only.
+normalizeRequirements() in document-checker.js accepts a separate requirements
+object with allowedTypes, maxFileBytes, maxPages, filenamePattern, requiredSections
+and formatRules. Only the manually entered size is supplied by the current UI.
+The app supports optional file-type/page limits when supplied by a future module.
 
-- teacher-rules.js reads rules from the teacher's text (pattern matching, no AI).
-- teacher-checks.js compares the assignment with each rule and adds teacher.* findings.
-- PDF page counts give PASS/FAIL. Word page counts, scans, topics and cover details
-  give REVIEW because SubmitSafe cannot be certain. Unconfigured rules never show as passed.
+appendTeacherFindings() accepts teacher.* findings and explicit coverage. Its
+output is rendered by Results and Smart Fix Center and is included in comparison.
+Findings requiring digital text are changed to unassessed REVIEW when the document
+is not eligible. Filename, section and formatting validators are not implemented;
+unconfigured rules are never presented as passed.
 
 Application safety caps are independent of teacher requirements. Revisions reuse
 the exact original requirement snapshot and engine version.
@@ -75,9 +75,6 @@ the exact original requirement snapshot and engine version.
 - document-checker.js: signatures, protected DOCX reading, PDF/DOCX extraction and file checks.
 - content-inspector.js: conservative patterns, shared plain-language review wording, locations and bounded excerpts.
 - smart-fix-center.js: practical recommendations from real findings.
-- teacher-requirements.html/.js/.css: Teacher Format page (upload, confirm, save rules).
-- teacher-rules.js: rule extraction from the teacher's file and rule storage.
-- teacher-checks.js: checks the assignment against the teacher's rules.
 - comparison.js: validated session state and coverage-aware comparison.
 - results.js: safe DOM rendering of checks, highlights and comparison.
 - home-effects.js / document-effects.js: existing homepage interactions and decorative tilt.
@@ -85,3 +82,10 @@ the exact original requirement snapshot and engine version.
 Only metadata, findings and bounded excerpts enter sessionStorage. Full files and
 the complete extracted text are not saved. Reports can contain sensitive excerpts;
 use non-personal examples for demonstrations and close the tab when done.
+
+## Documentation
+
+See docs/SubmitSafe_Implementation_and_Judges_Guide.md and its PDF edition for the
+change register, logic explanations, code examples, testing results and viva notes.
+The former optional feature and its restoration instructions are preserved in the
+sibling SubmitSafe_AI_Backup folder, outside this live website.

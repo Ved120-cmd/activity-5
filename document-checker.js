@@ -1,8 +1,5 @@
 // Shared checks for original and revised files. No document is uploaded.
-import { teacherChecks } from "./teacher-checks.js";
-
-// static-2 adds teacher-format rules; static-1 reports cannot be revised against.
-export const ENGINE_VERSION = "static-2";
+export const ENGINE_VERSION = "static-1";
 export const MIB = 1024 * 1024;
 export const LIMITS = Object.freeze({
     fileBytes: 100 * MIB,
@@ -15,78 +12,28 @@ export const LIMITS = Object.freeze({
     findings: 50
 });
 
-// A blank optional number means "not set by the teacher", never zero.
-function wholeNumber(value, label, max) {
-    if (value == null || value === "") return null;
-    const number = Number(value);
-    if (!Number.isInteger(number) || number < 1 || number > max) {
-        throw new Error(label + " must be a whole number from 1 to " + max.toLocaleString() + ".");
-    }
-    return number;
-}
-
-// Lists are trimmed, de-duplicated case-insensitively and bounded for safe storage.
-function textList(value, label, maxItems, maxLength) {
-    if (value == null) return [];
-    if (!Array.isArray(value)) throw new Error(label + " must be a list.");
-    const unique = new Map();
-    for (const item of value) {
-        const text = String(item).replace(/[\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim();
-        if (text && !unique.has(text.toLowerCase())) unique.set(text.toLowerCase(), text);
-    }
-    const items = [...unique.values()];
-    if (items.length > maxItems) throw new Error(label + ": please enter at most " + maxItems + " items.");
-    if (items.some(item => item.length > maxLength)) throw new Error(label + ": each item must be " + maxLength + " characters or fewer.");
-    return items;
-}
-
-function shortText(value, label, maxLength) {
-    if (value == null) return null;
-    const text = String(value).replace(/[\u0000-\u001f]/g, " ").trim();
-    if (text.length > maxLength) throw new Error(label + " must be " + maxLength + " characters or fewer.");
-    return text || null;
-}
-
-// null or [] means the teacher has not supplied this requirement. It is not a PASS.
+// null means the teacher has not supplied this requirement. It is not a PASS.
 export function normalizeRequirements(input = {}) {
     const max = Number(input.maxFileBytes);
     if (!Number.isFinite(max) || max < 1) {
         throw new Error("Please enter a positive maximum file size.");
     }
-    const allowed = input.allowedTypes == null || (Array.isArray(input.allowedTypes) && !input.allowedTypes.length) ? null : input.allowedTypes;
-    if (allowed !== null && (!Array.isArray(allowed) || allowed.some(type => !["pdf", "docx"].includes(type)))) {
+    const allowed = input.allowedTypes == null ? null : input.allowedTypes;
+    if (allowed !== null && (!Array.isArray(allowed) || !allowed.length ||
+        allowed.some(type => !["pdf", "docx"].includes(type)))) {
         throw new Error("Teacher file types must be PDF, DOCX, or both.");
     }
-    const minPages = wholeNumber(input.minPages, "The minimum page count", 10000);
-    const maxPages = wholeNumber(input.maxPages, "The teacher page limit", 10000);
-    if (minPages !== null && maxPages !== null && maxPages < minPages) {
-        throw new Error("The maximum page count cannot be less than the minimum.");
+    const pages = input.maxPages == null ? null : Number(input.maxPages);
+    if (pages !== null && (!Number.isInteger(pages) || pages < 1)) {
+        throw new Error("The teacher page limit must be a positive whole number.");
     }
-    const minWords = wholeNumber(input.minWords, "The minimum word count", 1000000);
-    const maxWords = wholeNumber(input.maxWords, "The maximum word count", 1000000);
-    if (minWords !== null && maxWords !== null && maxWords < minWords) {
-        throw new Error("The maximum word count cannot be less than the minimum.");
-    }
-    const writing = input.assignmentType == null || input.assignmentType === "either" ? null : input.assignmentType;
-    if (writing !== null && !["typed", "handwritten"].includes(writing)) {
-        throw new Error("The writing mode must be typed, handwritten or either.");
-    }
-    const requiredSections = textList(input.requiredSections, "Required sections", 20, 80);
     const optional = value => value == null ? null : JSON.parse(JSON.stringify(value));
     const requirements = {
         allowedTypes: allowed === null ? null : [...new Set(allowed)].sort(),
         maxFileBytes: Math.floor(max),
-        minPages,
-        maxPages,
-        minWords,
-        maxWords,
-        assignmentType: writing,
-        filenamePattern: shortText(input.filenamePattern, "The filename rule", 120),
-        requiredSections,
-        sectionOrderMatters: requiredSections.length > 1 && input.sectionOrderMatters === true,
-        coverFields: textList(input.coverFields, "Cover page details", 10, 40),
-        requiredTopics: textList(input.requiredTopics, "Required topics", 15, 60),
-        sourceFile: shortText(input.sourceFile, "The teacher file name", 200),
+        maxPages: pages,
+        filenamePattern: optional(input.filenamePattern),
+        requiredSections: optional(input.requiredSections),
         formatRules: optional(input.formatRules)
     };
     if (JSON.stringify(requirements).length > 12000) {
@@ -201,18 +148,6 @@ async function loadPDFLibrary() {
     return pdfLibrary;
 }
 
-// hasEOL preserves extracted line boundaries; these are not Word-style page lines.
-function pageText(content) {
-    let text = "";
-    let hasLines = false;
-    for (const item of content.items) {
-        if (typeof item.str !== "string") continue;
-        text += item.str + (item.hasEOL ? "\n" : " ");
-        if (item.hasEOL) hasLines = true;
-    }
-    return { text, hasLines };
-}
-
 // Extract one page at a time, record uncertainty and release parser resources.
 async function readPDF(file, report, onProgress) {
     const library = await loadPDFLibrary();
@@ -230,7 +165,14 @@ async function readPDF(file, report, onProgress) {
             const page = await pdf.getPage(number);
             try {
                 const content = await page.getTextContent();
-                const { text, hasLines } = pageText(content);
+                // hasEOL preserves extracted line boundaries; these are not Word-style page lines.
+                let text = "";
+                let hasLines = false;
+                for (const item of content.items) {
+                    if (typeof item.str !== "string") continue;
+                    text += item.str + (item.hasEOL ? "\n" : " ");
+                    if (item.hasEOL) hasLines = true;
+                }
                 let hasImages = false, imagePercent = 0, imageAssessmentComplete = true;
                 try {
                     const operations = await page.getOperatorList();
@@ -268,14 +210,6 @@ async function readDOCX(file, report) {
     const text = output.value || "";
     report.analysis.imageCount = Object.values(zip.files).filter(entry => !entry.dir &&
         entry.name.startsWith("word/media/") && /\.(png|jpe?g|gif|bmp|webp|tiff?|svg|emf|wmf)$/i.test(entry.name)).length;
-    // Word stores the page count it last calculated. It is a hint, not a measured layout.
-    try {
-        const properties = await zip.file("docProps/app.xml")?.async("string");
-        const saved = Number(properties?.match(/<Pages>(\d{1,5})<\/Pages>/)?.[1]);
-        report.analysis.docxSavedPages = Number.isInteger(saved) && saved > 0 ? saved : null;
-    } catch {
-        report.analysis.docxSavedPages = null;
-    }
     if (text.length > LIMITS.textCharacters) {
         report.analysis.status = "partial";
         report.analysis.reason = "This file has more text than we can check at once (150,000 characters). The remaining text was not checked.";
@@ -374,6 +308,14 @@ export async function analyzeDocument(file, suppliedRequirements, onProgress = (
                         "Readable text was found. Writing inside pictures or handwritten sections has not been checked.",
             { pages: questionablePages, classification: report.analysis.classification,
                 characters: textLength, partial: report.analysis.status !== "complete" });
+        if (requirements.maxPages !== null) {
+            const finding = { ruleId: "teacher.pages", label: "Teacher Page Limit", requiresDigitalText: false,
+                status: extension !== "pdf" ? "review" : report.analysis.pageCount > requirements.maxPages ? "fail" : "pass",
+                detail: extension !== "pdf" ? "A Word page count depends on the document layout. Please open the file in Word and check its page count." :
+                    "PDF pages: " + report.analysis.pageCount + ". Supplied maximum: " + requirements.maxPages + ".",
+                evidence: { actualPages: report.analysis.pageCount, maxPages: requirements.maxPages } };
+            appendTeacherFindings(report, [finding], { "teacher.pages": extension === "pdf" ? "complete" : "not-assessed" });
+        }
     } catch (error) {
         report.analysis.status = "failed";
         report.analysis.formatEligible = false;
@@ -382,47 +324,5 @@ export async function analyzeDocument(file, suppliedRequirements, onProgress = (
             { reason: error.reason || "unreadable", format: extension });
         segments = [];
     }
-    // Teacher-format rules run for every file, including unreadable ones, so a rule
-    // that could not be checked is shown as REVIEW instead of silently disappearing.
-    const teacher = teacherChecks(report, segments);
-    appendTeacherFindings(report, teacher.findings, teacher.coverage);
     return { report, segments };
-}
-
-// Reads the teacher's own format file for rule extraction. It uses the same
-// signature, archive and PDF.js safety settings as assignments, and keeps line breaks.
-export const REFERENCE_MAX_BYTES = 20 * MIB;
-export async function readReferenceText(file) {
-    const extension = (String(file?.name || "").split(".").pop() || "").toLowerCase();
-    if (!["pdf", "docx"].includes(extension)) throw new Error("Please choose your teacher's format as a PDF or DOCX file.");
-    if (!file.size) throw new Error("This file is empty.");
-    if (file.size > REFERENCE_MAX_BYTES) throw new Error("The teacher's file must be 20 MiB or smaller.");
-    if (!await verifyFileSignature(file, extension)) {
-        throw new Error("This file's contents do not match its " + extension.toUpperCase() + " extension.");
-    }
-    let text = "";
-    let pages = null;
-    try {
-        if (extension === "pdf") {
-            const library = await loadPDFLibrary();
-            const task = library.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false });
-            try {
-                const pdf = await task.promise;
-                pages = pdf.numPages;
-                if (pages > LIMITS.pdfPages) throw problem("pdf_pages", "The teacher's PDF has more than 100 pages.");
-                for (let number = 1; number <= pages && text.length < LIMITS.textCharacters; number++) {
-                    const page = await pdf.getPage(number);
-                    try { text += pageText(await page.getTextContent()).text + "\n"; }
-                    finally { page.cleanup(); }
-                }
-            } finally { await task.destroy().catch(() => {}); }
-        } else {
-            const { data } = await verifyDocxStructure(file);
-            if (!globalThis.mammoth) throw problem("library", "The Word file reader did not load. Check your internet connection and refresh the page.");
-            text = (await globalThis.mammoth.extractRawText({ arrayBuffer: data })).value || "";
-        }
-    } catch (error) {
-        throw new Error(error.reason ? error.message : "The teacher's file is corrupt, protected or could not be read. Try exporting a fresh copy.");
-    }
-    return { text: text.slice(0, LIMITS.textCharacters), pages, extension, truncated: text.length > LIMITS.textCharacters };
 }

@@ -112,8 +112,8 @@ const features = {
         benefit:
             "Discover common file mistakes before submission.",
         note:
-            "Add your teacher's format to also check " +
-            "file type, pages, sections and filename."
+            "Teacher-defined file-type selection " +
+            "is planned for integration."
     },
 
     analysis: {

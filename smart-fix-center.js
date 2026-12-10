@@ -27,8 +27,9 @@ export function createRecommendations(report) {
                 "Try opening the file in Word or your usual PDF reader. Save or export a fresh copy, then upload it again within the displayed limits.";
         } else if (finding.ruleId === "document.readability") {
             action = "Open the pages listed in the report and check that the writing is readable. If it is a photo or scan, export a copy with selectable text, or use OCR to turn the image into text, then upload it again.";
+        } else if (finding.ruleId === "teacher.pages") {
+            action = "Check the teacher's page limit. Remove any unnecessary material, save a new copy and check it again. For a Word file, confirm the page count in Word.";
         }
-        // teacher.* findings carry their own specific suggestion from teacher-checks.js.
         recommendations.push({
             findingId: finding.id, label: wording.label, status: finding.status,
             severity: finding.severity || "medium", location: locationLabel(finding.location),
