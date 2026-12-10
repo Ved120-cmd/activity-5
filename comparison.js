@@ -110,7 +110,8 @@ export function compareReports(original, revised) {
     const current = reportFindings(revised);
     const used = new Set();
     const changedFormat = original.file.extension !== revised.file.extension;
-    const formatSpecific = finding => ["document.readability", "document.processing", "teacher.pages"].includes(finding.ruleId);
+    // PDF and Word measure pages and scans differently, so these cannot be compared across formats.
+    const formatSpecific = finding => ["document.readability", "document.processing", "teacher.pages", "teacher.assignment-type"].includes(finding.ruleId);
     for (const finding of old) {
         if (changedFormat && formatSpecific(finding)) {
             result.manual.push({ finding, source: "original",
