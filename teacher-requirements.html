@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Format | SubmitSafe</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="checker.css">
+    <link rel="stylesheet" href="teacher-requirements.css">
+</head>
+<body class="checker-page">
+    <header class="checker-header">
+        <nav class="container checker-navbar" aria-label="Main navigation">
+            <a href="index.html" class="checker-brand">SubmitSafe<span>.</span></a>
+            <ul class="nav nav-pills checker-links">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" aria-current="page" href="teacher-requirements.html">Teacher Format</a></li>
+                <li class="nav-item"><a class="nav-link" href="submit.html">Submit Assessment</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container tr-shell">
+        <header class="tr-header">
+            <span class="checker-eyebrow">BEFORE YOU SUBMIT</span>
+            <h1>Your teacher's format. <span>Checked for you.</span></h1>
+            <p class="tr-subtitle">
+                Upload the format or instructions your teacher shared. SubmitSafe reads the rules from it,
+                lets you confirm them, then checks your assignment against them.
+            </p>
+            <ol class="tr-steps" aria-label="Steps">
+                <li class="is-current">1. Teacher's format</li>
+                <li>2. Confirm the rules</li>
+                <li>3. Check your assignment</li>
+            </ol>
+        </header>
+
+        <p id="savedNotice" class="workflow-notice tr-saved" role="status" hidden></p>
+
+        <section class="tr-card" aria-labelledby="uploadHeading">
+            <div class="tr-card-heading">
+                <span class="tr-step-number" aria-hidden="true">01</span>
+                <div>
+                    <h2 id="uploadHeading">Upload your teacher's format</h2>
+                    <p class="tr-muted">PDF or DOCX, up to 20 MiB. It is read in your browser and never uploaded or saved.</p>
+                </div>
+            </div>
+            <label class="tr-upload" for="teacherFile">
+                <strong>Choose the teacher's file</strong>
+                <span class="tr-muted">For example a lab format, assignment brief or template with headings</span>
+                <input type="file" id="teacherFile" accept=".pdf,.docx">
+            </label>
+            <div class="tr-actions">
+                <button type="button" class="btn-solid theme-accent tr-button" id="extractBtn" disabled>Read rules from file</button>
+                <span id="fileMeta" class="tr-muted">No file selected.</span>
+            </div>
+            <p id="extractStatus" class="tr-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <form id="teacherRequirementsForm" class="tr-card" aria-labelledby="rulesHeading" novalidate>
+            <div class="tr-card-heading">
+                <span class="tr-step-number" aria-hidden="true">02</span>
+                <div>
+                    <h2 id="rulesHeading">Confirm the rules</h2>
+                    <p class="tr-muted">Check what was found and correct anything that is wrong. Leave a field blank if your teacher did not set that rule.</p>
+                </div>
+            </div>
+
+            <div class="tr-grid">
+                <div class="tr-field">
+                    <label for="allowedTypes">File type</label>
+                    <select id="allowedTypes">
+                        <option value="">Not specified</option>
+                        <option value="pdf">PDF only</option>
+                        <option value="docx">DOCX only</option>
+                        <option value="both">PDF or DOCX</option>
+                    </select>
+                </div>
+                <div class="tr-field">
+                    <label for="maxFileMB">Maximum file size (MB)</label>
+                    <input type="number" id="maxFileMB" min="0.01" max="100" step="any" placeholder="e.g. 5">
+                </div>
+                <div class="tr-field">
+                    <label for="assignmentType">Typed or handwritten</label>
+                    <select id="assignmentType">
+                        <option value="either">Either / not specified</option>
+                        <option value="typed">Must be typed</option>
+                        <option value="handwritten">Must be handwritten</option>
+                    </select>
+                </div>
+                <div class="tr-field">
+                    <label for="filenamePattern">Filename rule</label>
+                    <input type="text" id="filenamePattern" maxlength="120" placeholder="e.g. RollNo_Name_Subject or FY13_CPPS_11360">
+                </div>
+                <div class="tr-field">
+                    <label for="minPages">Minimum pages</label>
+                    <input type="number" id="minPages" min="1" max="10000" step="1" placeholder="e.g. 2">
+                </div>
+                <div class="tr-field">
+                    <label for="maxPages">Maximum pages</label>
+                    <input type="number" id="maxPages" min="1" max="10000" step="1" placeholder="e.g. 8">
+                </div>
+                <div class="tr-field">
+                    <label for="minWords">Minimum words</label>
+                    <input type="number" id="minWords" min="1" step="1" placeholder="e.g. 1500">
+                </div>
+                <div class="tr-field">
+                    <label for="maxWords">Maximum words</label>
+                    <input type="number" id="maxWords" min="1" step="1" placeholder="e.g. 2000">
+                </div>
+                <div class="tr-field tr-span-2">
+                    <label for="requiredSections">Required sections <span class="tr-hint">one per line, in order</span></label>
+                    <textarea id="requiredSections" rows="5" placeholder="Introduction&#10;Objective&#10;Algorithm&#10;Conclusion"></textarea>
+                    <label class="tr-check"><input type="checkbox" id="sectionOrderMatters"> Sections must be in this order</label>
+                </div>
+                <div class="tr-field">
+                    <label for="requiredTopics">Required topics <span class="tr-hint">one per line</span></label>
+                    <textarea id="requiredTopics" rows="4" placeholder="Arrays&#10;Loops&#10;Functions"></textarea>
+                </div>
+                <div class="tr-field">
+                    <label for="coverFields">Cover page details <span class="tr-hint">one per line</span></label>
+                    <textarea id="coverFields" rows="4" placeholder="Name&#10;Roll No&#10;Subject"></textarea>
+                </div>
+            </div>
+
+            <div class="tr-actions tr-save-row">
+                <button type="submit" class="btn-solid theme-accent tr-button">Save rules &amp; check assignment</button>
+                <button type="button" class="tr-quiet" id="clearForm">Clear rules</button>
+                <a href="submit.html" class="tr-link">Skip, I have no teacher format</a>
+            </div>
+            <p id="saveStatus" class="tr-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="tr-privacy">
+            SubmitSafe finds rules by looking for common wording such as “maximum 5 MB”, “2–8 pages” or a list of headings.
+            It can miss rules written in other ways, so always compare with your teacher's instructions.
+            Only the confirmed rules are kept, in this browser tab, until you close it.
+        </p>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.2/dist/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.13.0/mammoth.browser.min.js"></script>
+    <script type="module" src="teacher-requirements.js"></script>
+</body>
+</html>
