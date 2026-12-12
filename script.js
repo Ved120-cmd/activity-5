@@ -874,6 +874,11 @@ function renderDeals() {
                 <input
                     class="deal-code-input"
                     id="input-code-${d.key}"
+                    name="promo-${d.key}"
+                    type="text"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    spellcheck="false"
                     placeholder="Enter deal code"
                     aria-label="Enter ${d.title} code"
                 >
