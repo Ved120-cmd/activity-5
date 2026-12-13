@@ -7,7 +7,6 @@
      Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>College Complaint Portal</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,96 +17,77 @@
     </header>
 
     <nav>
-        <button>Home</button>
-        <button>Student Register</button>
-        <button>Student Login</button>
-        <button>Register Complaint</button>
-        <button>Track Complaint</button>
-        <button>Admin</button>
+        <button data-page="home">Home</button>
+        <button data-page="register" class="guest-only">Student Register</button>
+        <button data-page="login" class="guest-only">Student Login</button>
+        <button data-page="complaint">Register Complaint</button>
+        <button data-page="mine" class="user-only">My Complaints</button>
+        <button data-page="track">Track Complaint</button>
+        <button data-page="admin">Admin</button>
+        <button id="logoutButton" class="user-only">Logout</button>
     </nav>
 
     <main>
-        <section id="home" class="panel">
-            <h2>Welcome to the Complaint Portal</h2>
-
-            <p>
-                Students can use this portal to report college problems
-                like classroom issues, cleanliness, water supply,
-                electricity and other facilities.
-            </p>
-
-            <p>
-                <b>How it works:</b>
-                Register or login -> Submit complaint -> Get complaint ID
-                -> Track status -> Give feedback.
-            </p>
+        <!-- Home -->
+        <section id="home" class="page">
+            <div class="hero">
+                <h2>Welcome to the Complaint Portal</h2>
+                <p>Report classroom issues, cleanliness, water supply, electricity and other facility problems.</p>
+                <button data-page="complaint">Register a Complaint</button>
+                <button data-page="track" class="outline">Track a Complaint</button>
+            </div>
+            <div class="grid">
+                <div class="panel"><span class="number">1</span><h3>Register or Login</h3><p class="note">Use your college email.</p></div>
+                <div class="panel"><span class="number">2</span><h3>Submit Complaint</h3><p class="note">Describe it and add a photo.</p></div>
+                <div class="panel"><span class="number">3</span><h3>Track Status</h3><p class="note">Use your complaint ID.</p></div>
+                <div class="panel"><span class="number">4</span><h3>Give Feedback</h3><p class="note">Rate the fix once resolved.</p></div>
+            </div>
         </section>
-
 
         <!-- Student Registration -->
-        <section id="register" class="panel hidden">
-
+        <section id="register" class="page panel narrow hidden">
             <h2>Student Registration</h2>
             <form id="registerForm">
-                <label>Full Name</label>
-                <input id="regName" required>
+                <label for="regName">Full Name</label>
+                <input id="regName" autocomplete="name" required>
 
-                <label>College Email</label>
-                <input id="regEmail" type="email" required>
+                <label for="regEmail">College Email</label>
+                <input id="regEmail" type="email" autocomplete="email" required>
 
-                <label>Password</label>
-                <input id="regPassword" type="password" required>
-
-                <label>Roll Number</label>
+                <label for="regRoll">Roll Number</label>
                 <input id="regRoll" required>
 
-                <br><br>
+                <label for="regPassword">Password (at least 8 characters)</label>
+                <input id="regPassword" type="password" minlength="8" autocomplete="new-password" required>
+                <label class="check"><input type="checkbox" data-show="regPassword"> Show password</label>
 
-                <button type="submit">Create Account</button>
-
+                <button type="submit" class="full">Create Account</button>
             </form>
-
-            <p id="registerMessage" class="message"></p>
-
         </section>
-
 
         <!-- Student Login -->
-        <section id="login" class="panel hidden">
-
+        <section id="login" class="page panel narrow hidden">
             <h2>Student Login</h2>
             <form id="loginForm">
-                <label>Email</label>
-                <input id="loginEmail" type="email" required>
+                <label for="loginEmail">College Email</label>
+                <input id="loginEmail" type="email" autocomplete="email" required>
 
-                <label>Password</label>
-                <input id="loginPassword" type="password" required>
+                <label for="loginPassword">Password</label>
+                <input id="loginPassword" type="password" autocomplete="current-password" required>
+                <label class="check"><input type="checkbox" data-show="loginPassword"> Show password</label>
 
-                <br><br>
-                <button type="submit">Login</button>
+                <button type="submit" class="full">Login</button>
             </form>
-
-            <p id="loginMessage" class="message"></p>
-            
-            <button class="secondary" onclick="logout()">
-                Logout
-            </button>
-            <p id="currentUser"></p>
         </section>
 
-
         <!-- Complaint Registration -->
-        <section id="complaint" class="panel hidden">
+        <section id="complaint" class="page panel narrow hidden">
             <h2>Register a Complaint</h2>
-            <p class="note">
-                Please login before submitting a complaint.
-            </p>
             <form id="complaintForm">
-                <label>Complaint Title</label>
-                <input id="complaintTitle" required
-                       placeholder="Example: Fan not working">
-                <label>Category</label>
+                <label for="complaintTitle">Complaint Title</label>
+                <input id="complaintTitle" maxlength="80" placeholder="Example: Fan not working" required>
 
+                <label for="complaintCategory">Category</label>
                 <select id="complaintCategory" required>
                     <option value="">Select category</option>
                     <option>Classroom</option>
@@ -119,67 +99,77 @@
                     <option>Other</option>
                 </select>
 
-                <label>Location</label>
-                <input id="complaintLocation" required
-                       placeholder="Example: Room 204">
+                <label for="complaintLocation">Location</label>
+                <input id="complaintLocation" placeholder="Example: Room 204" required>
 
-                <label>Complaint Description</label>
-                <textarea id="complaintDescription" required></textarea>
+                <label for="complaintDescription">Complaint Description</label>
+                <textarea id="complaintDescription" maxlength="500" placeholder="What is wrong, and since when?" required></textarea>
+                <p class="note"><span id="charCount">0</span>/500</p>
 
-                <label>Upload Photo (optional)</label>
-                <input id="complaintPhoto" type="file"
-                       accept="image/*">
+                <label for="complaintPhoto">Upload Photo (optional)</label>
+                <input id="complaintPhoto" type="file" accept="image/*">
 
-                <br><br>
-                <button type="submit">Submit Complaint</button>
+                <button type="submit" class="full">Submit Complaint</button>
             </form>
-            <p id="complaintMessage" class="message"></p>
         </section>
 
-
-        <!-- Complaint Tracking -->
-        <section id="track" class="panel hidden">
-            <h2>Track Complaint</h2>
-            <label>Enter Complaint ID</label>
-            <input id="trackId" placeholder="Example: CMP1001">
-
-            <br><br>
-            <button onclick="trackComplaint()">
-                Check Status
-            </button>
-            <div id="trackResult"></div>
-            <hr>
-            <h3>My Complaints</h3>
+        <!-- My Complaints -->
+        <section id="mine" class="page hidden">
+            <h2>My Complaints</h2>
             <div id="myComplaints"></div>
         </section>
 
+        <!-- Complaint Tracking -->
+        <section id="track" class="page narrow hidden">
+            <div class="panel">
+                <h2>Track Complaint</h2>
+                <form id="trackForm">
+                    <label for="trackId">Enter Complaint ID</label>
+                    <input id="trackId" placeholder="Example: CMP1001" required>
+                    <button type="submit" class="full">Check Status</button>
+                </form>
+            </div>
+            <div id="trackResult" aria-live="polite"></div>
+        </section>
+
         <!-- Admin Dashboard -->
-        <section id="admin" class="panel hidden">
-            <h2>Admin Dashboard</h2>
-            <div id="adminLoginArea">
-                <label>Username</label>
-                <input id="adminName">
+        <section id="admin" class="page hidden">
+            <div id="adminLoginArea" class="panel narrow">
+                <h2>Admin Login</h2>
+                <p class="note">Demo login: username <b>demo</b>, password <b>demo1234</b></p>
+                <form id="adminForm">
+                    <label for="adminName">Username</label>
+                    <input id="adminName" required>
 
-                <label>Password</label>
-                <input id="adminPassword" type="password">
+                    <label for="adminPassword">Password</label>
+                    <input id="adminPassword" type="password" required>
 
-                <br><br>
-                <button onclick="adminLogin()">Admin Login</button>
-                <p id="adminMessage" class="message"></p>
+                    <button type="submit" class="full">Admin Login</button>
+                </form>
             </div>
 
             <div id="adminDashboard" class="hidden">
-                <p id="totalComplaints"></p>
+                <h2>Admin Dashboard</h2>
+                <div id="stats" class="grid"></div>
+                <div class="filters">
+                    <input id="searchBox" aria-label="Search" placeholder="Search by ID, title or location">
+                    <select id="statusFilter" aria-label="Filter by status">
+                        <option value="">All statuses</option>
+                        <option>Pending</option>
+                        <option>In Progress</option>
+                        <option>Resolved</option>
+                    </select>
+                </div>
                 <div id="allComplaints"></div>
-                <button class="secondary" onclick="adminLogout()">
-                    Admin Logout
-                </button>
+                <button id="adminLogoutButton" class="outline">Admin Logout</button>
             </div>
         </section>
     </main>
 
-    <script src="script.js"></script>
+    <footer>Demo project: data is saved only in this browser.</footer>
+    <div id="toast" role="status" class="hidden"></div>
 
+    <script src="script.js"></script>
 </body>
 </html>
 <script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="ddac9fc5-2ca9-4d3a-87c8-bca8fc426deb" data-app-host="app.netlify.com" data-account-tier="free"></script>
