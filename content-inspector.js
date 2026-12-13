@@ -51,6 +51,18 @@ const REVIEW_COPY = {
     }
 };
 
+// Leftover chatbot replies share the placeholder rule (so comparison and advice keep
+// working) but get their own wording. This is text matching, not AI detection.
+const CHATBOT_COPY = {
+    label: "Leftover chatbot message",
+    detail: "This looks like a reply from a chatbot or writing tool that was pasted in with the text. It is not part of the assignment itself.",
+    suggestion: "Delete this line before you submit. If you are quoting it on purpose, put it in quotation marks and say where it came from."
+};
+// Narrow chatbot phrases only: "Here is your ... essay", "Sure! Here is ...", "As an AI language model",
+// "I hope this helps", "Let me know if you want any changes". Ordinary sentences such as
+// "Here is the circuit diagram" do not match, because they lack "your" or a chatbot opener.
+const CHATBOT_MESSAGES = /\b(?:sure|certainly|absolutely)[!,]\s+here(?:\s+is|\s+are|'s|’s)\b[^\n.!?]{0,120}|\bof\s+course!\s+here(?:\s+is|\s+are|'s|’s)\b[^\n.!?]{0,120}|\bhere(?:\s+is|\s+are|'s|’s)\s+your\s+(?:[\w-]+\s+){0,6}?(?:essay|assignment|report|answer|response|paragraph|article|summary|draft|content|text|version|rewrite|introduction|conclusion)\b[^\n.!?]{0,120}|\bas\s+an\s+ai\s+language\s+model\b|\bas\s+of\s+my\s+(?:last\s+)?(?:knowledge|training)\s+(?:update|cutoff|cut-off|data)\b|\bi\s+hope\s+(?:this|that)\s+helps(?=\s*[!.]|\s*$)|\blet\s+me\s+know\s+if\s+you\s+(?:want|need|would\s+like|have)\s+(?:any\s+)?(?:changes|edits|revisions|adjustments|more|another|further|other)\b[^\n.!?]{0,80}|\bwould\s+you\s+like\s+me\s+to\s+(?:expand|rewrite|shorten|revise|add|change|adjust|make|include|continue)\b[^\n.!?]{0,80}/gimu;
+
 // Unknown future teacher findings keep the explanation provided by their validator.
 // Numeric evidence is optional: older reports still get an understandable fallback.
 export function reviewWording(finding) {
@@ -58,6 +70,7 @@ export function reviewWording(finding) {
     if (!copy) return { label: finding.label, detail: finding.detail, suggestion: finding.suggestion };
     const wording = { ...copy };
     const evidence = finding.evidence;
+    if (finding.ruleId === "content.placeholder" && evidence?.kind === "chatbot") Object.assign(wording, CHATBOT_COPY);
     if (finding.ruleId === "content.number-conflict" && Number.isFinite(evidence?.firstValue) &&
         Number.isFinite(evidence?.secondValue) && typeof evidence.metric === "string") {
         wording.detail = "This section gives " + evidence.firstValue + " and " + evidence.secondValue +
@@ -191,6 +204,10 @@ export function inspectContent(segments, report) {
         for (const match of segment.text.matchAll(placeholders)) {
             add("content.placeholder", "high", segment, match.index, match.index + match[0].length,
                 /^(TODO|TBD)\b/i.test(match[0]) ? match[0].match(/^(TODO|TBD)/i)[0].toLowerCase() : normal(match[0]));
+        }
+        for (const match of segment.text.matchAll(CHATBOT_MESSAGES)) {
+            add("content.placeholder", "high", segment, match.index, match.index + match[0].length,
+                "chatbot:" + normal(match[0]), null, { kind: "chatbot" });
         }
         for (const match of segment.text.matchAll(/\b(the|and|of|to|in|for|a)\s+\1\b/giu)) {
             add("content.duplicate-word", "low", segment, match.index, match.index + match[0].length, normal(match[0]));
