@@ -14,13 +14,18 @@ function status(id, message, isError = false) {
     $(id).classList.toggle("is-error", isError);
 }
 
+// The size limit can be entered in KB or MB (1 MB = 1024 KB).
+const UNIT_BYTES = { KB: 1024, MB: MIB };
 const lines = value => value.split(/\n/).map(item => item.trim()).filter(Boolean);
 const setValue = (id, value) => { $(id).value = value == null ? "" : String(value); };
 
 function fillForm(rules) {
     const types = rules.allowedTypes || [];
     setValue("allowedTypes", types.length > 1 ? "both" : types[0] || "");
-    setValue("maxFileMB", rules.maxFileBytes ? +(rules.maxFileBytes / MIB).toFixed(2) : "");
+    // Limits under 1 MB are shown in KB, so "500 KB" stays 500 KB instead of a rounded MB value.
+    const unit = rules.maxFileBytes && rules.maxFileBytes < MIB ? "KB" : "MB";
+    setValue("maxFileUnit", unit);
+    setValue("maxFileMB", rules.maxFileBytes ? +(rules.maxFileBytes / UNIT_BYTES[unit]).toFixed(2) : "");
     setValue("assignmentType", rules.assignmentType || "either");
     setValue("filenamePattern", rules.filenamePattern);
     for (const id of ["minPages", "maxPages", "minWords", "maxWords"]) setValue(id, rules[id]);
@@ -35,14 +40,15 @@ function fillForm(rules) {
 // never be rejected later on Submit. A placeholder size is used when blank.
 function collectRules() {
     const number = id => $(id).value.trim() === "" ? null : Number($(id).value);
-    const megabytes = number("maxFileMB");
-    if (megabytes !== null && (!Number.isFinite(megabytes) || megabytes <= 0 || megabytes > 100)) {
-        throw new Error("Enter a maximum file size between 0.01 and 100 MB, or leave it blank.");
+    const size = number("maxFileMB");
+    const bytes = size === null ? null : size * (UNIT_BYTES[$("maxFileUnit").value] || MIB);
+    if (bytes !== null && (!Number.isFinite(bytes) || bytes < 1 || bytes > 100 * MIB)) {
+        throw new Error("Enter a maximum file size above zero and up to 100 MB, or leave it blank.");
     }
     const type = $("allowedTypes").value;
     const rules = {
         allowedTypes: type === "both" ? ["docx", "pdf"] : type ? [type] : [],
-        maxFileBytes: megabytes === null ? null : Math.floor(megabytes * MIB),
+        maxFileBytes: bytes === null ? null : Math.floor(bytes),
         minPages: number("minPages"), maxPages: number("maxPages"),
         minWords: number("minWords"), maxWords: number("maxWords"),
         assignmentType: $("assignmentType").value,

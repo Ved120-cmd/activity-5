@@ -41,6 +41,10 @@
 .tr-field input:focus, .tr-field select:focus, .tr-field textarea:focus { outline: none; border-color: #a5b4fc; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2); }
 .tr-field .is-found { border-color: #6366f1; }
 .tr-span-2 { grid-column: span 2; }
+/* Size limit with its KB/MB unit side by side. */
+.tr-size { display: flex; gap: 0.5rem; }
+.tr-size input { flex: 1; min-width: 0; }
+.tr-size select { flex: 0 0 5.5rem; }
 .tr-check { display: flex; align-items: center; gap: 0.55rem; color: #c4c4cf; font-size: 0.9rem; cursor: pointer; }
 .tr-check input { width: 1.05rem; height: 1.05rem; accent-color: #818cf8; }
 .tr-save-row { border-top: 1px solid #353540; padding-top: 1.25rem; margin-top: 1.5rem; }

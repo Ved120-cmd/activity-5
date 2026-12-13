@@ -357,6 +357,10 @@
 .workflow-notice { padding: 1rem; border: 1px solid #454553; border-radius: 12px; color: #d4d4df; line-height: 1.65; overflow-wrap: anywhere; }
 .checker-help { color: #b8b8c5; line-height: 1.65; }
 #maxFileSize:read-only { background: #252530; color: #e4e4ec; cursor: default; }
+/* KB/MB unit next to the size limit; uses the native arrow on the dark theme. */
+.checker-panel #maxFileSize { border-radius: 10px 0 0 10px; }
+.checker-panel #maxFileUnit { flex: 0 0 6.5rem; padding-right: 0.5rem; border-radius: 0 10px 10px 0; appearance: auto; color-scheme: dark; cursor: pointer; }
+.checker-panel #maxFileUnit:disabled { background: #252530; color: #e4e4ec; cursor: default; opacity: 1; }
 
 /* Teacher format summary on the Submit page. */
 .teacher-rules { margin-bottom: 1.25rem; }

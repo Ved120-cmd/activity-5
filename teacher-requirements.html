@@ -77,8 +77,14 @@
                     </select>
                 </div>
                 <div class="tr-field">
-                    <label for="maxFileMB">Maximum file size (MB)</label>
-                    <input type="number" id="maxFileMB" min="0.01" max="100" step="any" placeholder="e.g. 5">
+                    <label for="maxFileMB">Maximum file size</label>
+                    <div class="tr-size">
+                        <input type="number" id="maxFileMB" min="0.01" step="any" placeholder="e.g. 5">
+                        <select id="maxFileUnit" aria-label="Size unit">
+                            <option value="MB" selected>MB</option>
+                            <option value="KB">KB</option>
+                        </select>
+                    </div>
                 </div>
                 <div class="tr-field">
                     <label for="assignmentType">Typed or handwritten</label>

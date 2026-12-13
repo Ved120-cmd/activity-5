@@ -8,12 +8,29 @@ const result = document.getElementById("result");
 const assignment = document.getElementById("assignment");
 const documentInfo = document.getElementById("documentInfo");
 const maxFileSizeInput = document.getElementById("maxFileSize");
+const maxFileUnit = document.getElementById("maxFileUnit");
 const notice = document.getElementById("workflowNotice");
 const teacherBox = document.getElementById("teacherRules");
 const isRevision = new URLSearchParams(window.location.search).get("mode") === "revision";
 let isChecking = false;
 let revisionReady = true;
 let teacherRules = null;
+
+// The size limit can be typed in KB or MB (1 MB = 1024 KB, as Windows shows sizes).
+const UNIT_BYTES = { KB: 1024, MB: MIB };
+function enteredBytes() {
+    return Number(maxFileSizeInput.value) * (UNIT_BYTES[maxFileUnit.value] || MIB);
+}
+
+// A fixed limit (teacher rules or the original's snapshot) is shown read-only,
+// in KB when it is under 1 MB so small limits stay readable.
+function showFixedLimit(bytes) {
+    const unit = bytes < MIB ? "KB" : "MB";
+    maxFileUnit.value = unit;
+    maxFileSizeInput.value = String(+(bytes / UNIT_BYTES[unit]).toFixed(4));
+    maxFileSizeInput.readOnly = true;
+    maxFileUnit.disabled = true;
+}
 
 function element(tag, text = "", className = "") {
     const node = document.createElement(tag);
@@ -54,6 +71,8 @@ function showTeacherRules(rules, editable) {
             teacherRules = null;
             maxFileSizeInput.readOnly = false;
             maxFileSizeInput.value = "";
+            maxFileUnit.disabled = false;
+            maxFileUnit.value = "MB";
             showTeacherRules(null, true);
         });
         actions.append(edit, remove);
@@ -70,8 +89,7 @@ function showWorkflow() {
         teacherRules = loadTeacherRules();
         if (teacherRules?.maxFileBytes) {
             // The teacher's size limit is used as given; the student cannot change it here.
-            maxFileSizeInput.value = String(+(teacherRules.maxFileBytes / MIB).toFixed(4));
-            maxFileSizeInput.readOnly = true;
+            showFixedLimit(teacherRules.maxFileBytes);
         }
         showTeacherRules(teacherRules, true);
         return;
@@ -79,8 +97,7 @@ function showWorkflow() {
     try {
         const state = loadAssessment().state;
         const requirements = revisionRequirements(state);
-        maxFileSizeInput.value = String(requirements.maxFileBytes / MIB);
-        maxFileSizeInput.readOnly = true;
+        showFixedLimit(requirements.maxFileBytes);
         button.textContent = "Check revised assignment";
         notice.textContent = "Comparing with " + state.baseline.file.name + ". The original requirements stay fixed: maximum " +
             formatBytes(requirements.maxFileBytes) + ". The first original is kept across further revisions.";
@@ -101,8 +118,8 @@ button.addEventListener("click", async function() {
         assignment.focus();
         return;
     }
-    const maximumMiB = Number(maxFileSizeInput.value);
-    if (!isRevision && (!Number.isFinite(maximumMiB) || maximumMiB <= 0)) {
+    const maximumBytes = enteredBytes();
+    if (!isRevision && (!Number.isFinite(maximumBytes) || maximumBytes < 1)) {
         result.textContent = "Please enter a valid maximum file size greater than zero.";
         result.className = "alert theme-danger mt-3";
         maxFileSizeInput.focus();
@@ -119,7 +136,7 @@ button.addEventListener("click", async function() {
         // Read the saved snapshot even if the read-only input was altered in developer tools.
         // Teacher rules are merged here; their size limit wins over the typed one.
         const requirements = isRevision ? revisionRequirements(loadAssessment().state) :
-            normalizeRequirements({ ...(teacherRules || {}), maxFileBytes: teacherRules?.maxFileBytes || maximumMiB * MIB });
+            normalizeRequirements({ ...(teacherRules || {}), maxFileBytes: teacherRules?.maxFileBytes || maximumBytes });
         const assessment = await analyzeDocument(assignment.files[0], requirements, message => { result.textContent = message; });
         result.textContent = "Checking supported content patterns...";
         assessment.report.inspection = inspectContent(assessment.segments, assessment.report);

@@ -195,7 +195,9 @@ export function parseTeacherText(text, fileName = null) {
 // Human-readable one-line summaries, shared by Submit and Results.
 export function describeRules(rules) {
     if (!rules) return [];
-    const mb = bytes => (bytes / 1048576).toFixed(2).replace(/\.00$/, "") + " MB";
+    // Under 1 MB the limit reads in KB ("500 KB"), matching the size boxes.
+    const mb = bytes => bytes < 1048576 ? (bytes / 1024).toFixed(2).replace(/\.00$/, "") + " KB" :
+        (bytes / 1048576).toFixed(2).replace(/\.00$/, "") + " MB";
     const range = (min, max, noun) => min && max ? (min === max ? min + " " + noun : min + "–" + max + " " + noun) :
         min ? "at least " + min + " " + noun : max ? "at most " + max + " " + noun : null;
     return [

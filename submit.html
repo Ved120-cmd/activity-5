@@ -98,18 +98,24 @@
     
     <div class="mb-3">
       <label for="maxFileSize" class="form-label">
-          Maximum file size allowed by teacher (MB)
+          Maximum file size allowed by teacher
       </label>
 
-      <input
-          type="number"
-          class="form-control"
-          id="maxFileSize"
-          min="0.01"
-          step="any"
-          placeholder="Example: 5"
-          required
-      >
+      <div class="input-group">
+        <input
+            type="number"
+            class="form-control"
+            id="maxFileSize"
+            min="0.01"
+            step="any"
+            placeholder="Example: 5"
+            required
+        >
+        <select class="form-control" id="maxFileUnit" aria-label="Size unit">
+          <option value="MB" selected>MB</option>
+          <option value="KB">KB</option>
+        </select>
+      </div>
     </div>
 
     <div class="input-group mb-3">
