@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpportunityHub</title>
+
+<!-- Fonts (needs internet; the page still works without them) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+<!-- Our CSS file (all the styling lives there) -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- =========================================================
+     HTML: the structure (what is on the page)
+     ========================================================= -->
+
+<!-- TOP BAR: the menu part only shows after the student enters details -->
+<header class="topbar">
+  <div class="wrap topbar-row">
+    <span class="brand">OpportunityHub</span>
+
+    <div id="appNav" class="app-nav" hidden>
+      <nav id="navLinks" class="nav">
+        <button data-view="home">Home</button>
+        <button data-view="explore">Explore</button>
+        <button data-view="foryou">For you</button>
+        <button data-view="reminders">Reminders</button>
+        <button data-view="submit">Submit</button>
+      </nav>
+      <div class="nav-actions">
+        <button id="editDetailsBtn" class="ghost-btn">Edit details</button>
+        <button id="adminToggle" class="ghost-btn" data-view="admin">Admin</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<!-- =========================================================
+     SCREEN 1: WELCOME
+     ========================================================= -->
+<section id="screenWelcome">
+
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">For students</p>
+      <h1>Never miss an opportunity again</h1>
+      <p>Internships, hackathons, scholarships and competitions are scattered across many platforms. OpportunityHub collects them in one place, and an admin checks each one.</p>
+      <button id="startBtn" class="primary-btn big-btn">Get started</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="section">
+      <p class="eyebrow">How it works</p>
+      <h2>Three steps, one place</h2>
+      <p class="section-note">It takes about a minute to set up.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">01</div>
+          <h3>Tell us about you</h3>
+          <p>Share your year and what you are interested in, so we know what to look for.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">02</div>
+          <h3>See what matches</h3>
+          <p>Browse by category and get picks based on your interests.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">03</div>
+          <h3>Save and apply</h3>
+          <p>Bookmark what you like and see reminders before the deadlines.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section about-block">
+      <p class="eyebrow">About</p>
+      <h2>Built by students, for students</h2>
+      <p>Students often miss deadlines because the information is spread over many sites. This project puts everything in one dashboard and uses admin verification so the listings can be trusted.</p>
+      <button id="startBtn2" class="ghost-btn">Get started</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     SCREEN 2: YOUR DETAILS
+     ========================================================= -->
+<section id="screenDetails" hidden>
+  <div class="wrap">
+    <p class="eyebrow">Step 2 of 2</p>
+    <h1 class="page-title">Tell us about you</h1>
+    <p class="section-note">We use this to personalize your page. It stays on this device.</p>
+
+    <form id="detailsForm" class="form-card">
+      <div class="form-grid">
+        <div class="field">
+          <label for="profName">Your name</label>
+          <input type="text" id="profName" required>
+        </div>
+        <div class="field">
+          <label for="profCollege">College (optional)</label>
+          <input type="text" id="profCollege">
+        </div>
+        <div class="field">
+          <label for="profYear">Year of study</label>
+          <select id="profYear">
+            <option>1st year</option>
+            <option>2nd year</option>
+            <option>3rd year</option>
+            <option>4th year</option>
+            <option>Postgraduate</option>
+          </select>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>What types do you want?</legend>
+        <div id="categoryChecks" class="check-group"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Which topics do you like?</legend>
+        <div id="topicChecks" class="check-group"></div>
+      </fieldset>
+
+      <div class="row-buttons">
+        <button type="button" id="backBtn" class="ghost-btn">Back</button>
+        <button type="submit" class="primary-btn">Show my opportunities</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+
+<!-- =========================================================
+     SCREEN 3: THE APP (each .view is one page, only one shows at a time)
+     ========================================================= -->
+<section id="screenApp" hidden>
+  <div class="wrap">
+
+    <!-- ===== PAGE: HOME ===== -->
+    <div id="view-home" class="view">
+
+      <div class="greeting section">
+        <h1 id="greetingTitle">Hi</h1>
+        <p id="greetingText"></p>
+
+        <!-- Search: sends you to the Explore page with your words typed in -->
+        <form id="homeSearch" class="hero-search">
+          <input type="text" id="homeSearchInput" placeholder="Search by title, company or topic" aria-label="Search opportunities">
+          <button type="submit" class="primary-btn">Search</button>
+        </form>
+
+        <div class="quick-search">
+          <span>Popular:</span>
+          <button type="button" class="pill" onclick="quickSearch('coding')">coding</button>
+          <button type="button" class="pill" onclick="quickSearch('google')">google</button>
+          <button type="button" class="pill" onclick="quickSearch('government')">government</button>
+          <button type="button" class="pill" onclick="quickSearch('data')">data</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Browse by category</h2>
+        <p class="section-note">Pick a type to see everything in it.</p>
+        <div id="categoryTiles" class="tiles"></div>
+      </div>
+
+      <div id="stats" class="section stats"></div>
+
+      <div class="section">
+        <h2>Closing soon</h2>
+        <p class="section-note">Verified opportunities with a deadline in the next 30 days. Scroll sideways to see more.</p>
+        <div id="closingSoonList" class="row-scroll"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <h2>Picked for you</h2>
+          <button class="link-btn" onclick="showView('foryou')">See all</button>
+        </div>
+        <div id="homePicks" class="card-grid"></div>
+      </div>
+    </div>
+
+    <!-- ===== PAGE: EXPLORE ===== -->
+    <div id="view-explore" class="view" hidden>
+      <h1 class="page-title">Explore</h1>
+      <p class="section-note">Every verified opportunity. Use the tabs, search and sort to narrow it down.</p>
+
+      <input type="text" id="searchBox" class="explore-search" placeholder="Search by title, company or topic" aria-label="Search opportunities">
+
+      <div class="toolbar">
+        <div id="categoryTabs" class="tabs"></div>
+        <div class="toolbar-right">
+          <select id="sortOption" aria-label="Sort opportunities">
+            <option value="deadline">Closest deadline first</option>
+            <option value="title">Title (A to Z)</option>
+          </select>
+          <label class="saved-label">
+            <input type="checkbox" id="savedOnly"> Saved only
+          </label>
+        </div>
+      </div>
+
+      <p id="resultCount" class="result-count"></p>
+      <div id="opportunityList" class="card-grid"></div>
+    </div>
+
+    <!-- ===== PAGE: FOR YOU ===== -->
+    <div id="view-foryou" class="view" hidden>
+      <h1 class="page-title">Recommended for you</h1>
+      <p class="section-note">Based on the types and topics you chose. Each topic you match scores 2 points and a matching type scores 1.</p>
+      <div id="recommendedList" class="card-grid"></div>
+      <div class="row-buttons">
+        <button id="changeInterestsBtn" class="ghost-btn">Change my interests</button>
+      </div>
+    </div>
+
+    <!-- ===== PAGE: REMINDERS ===== -->
+    <div id="view-reminders" class="view" hidden>
+      <h1 class="page-title">Deadline reminders</h1>
+      <p class="section-note">Saved opportunities that close within 14 days show up here every time you open the page.</p>
+      <div id="reminderList"></div>
+    </div>
+
+    <!-- ===== PAGE: SUBMIT ===== -->
+    <div id="view-submit" class="view" hidden>
+      <h1 class="page-title">Submit an opportunity</h1>
+      <p class="section-note">Know something other students should see? Send it in. An admin verifies it before it appears.</p>
+
+      <form id="submitForm" class="form-card">
+        <div class="form-grid">
+          <div class="field">
+            <label for="subTitle">Title</label>
+            <input type="text" id="subTitle" required>
+          </div>
+          <div class="field">
+            <label for="subOrganizer">Organizer</label>
+            <input type="text" id="subOrganizer" required>
+          </div>
+          <div class="field">
+            <label for="subCategory">Category</label>
+            <select id="subCategory">
+              <option value="Scholarship">Scholarship</option>
+              <option value="Internship">Internship</option>
+              <option value="Hackathon">Hackathon</option>
+              <option value="Competition">Competition</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="subTopic">Main topic</label>
+            <select id="subTopic"></select>
+          </div>
+          <div class="field">
+            <label for="subDeadline">Deadline</label>
+            <input type="date" id="subDeadline" required>
+          </div>
+          <div class="field">
+            <label for="subLink">Link to apply</label>
+            <input type="url" id="subLink" placeholder="https://" required>
+          </div>
+          <div class="field full">
+            <label for="subDescription">Short description</label>
+            <textarea id="subDescription" rows="3" required></textarea>
+          </div>
+        </div>
+        <div class="row-buttons">
+          <button type="submit" class="primary-btn">Submit for verification</button>
+        </div>
+        <p id="submitMessage" class="form-message"></p>
+      </form>
+    </div>
+
+    <!-- ===== PAGE: ADMIN ===== -->
+    <div id="view-admin" class="view" hidden>
+      <h1 class="page-title">Admin</h1>
+
+      <!-- Login box (hidden once logged in) -->
+      <div id="adminLogin" class="section">
+        <p class="section-note">Demo password: admin123. A real website would check this on a server, because anyone can read the password in this code.</p>
+        <form id="adminForm" class="login-form">
+          <input type="password" id="adminPassword" placeholder="Admin password" aria-label="Admin password">
+          <button type="submit" class="primary-btn">Log in</button>
+        </form>
+        <p id="adminMessage" class="form-message"></p>
+      </div>
+
+      <!-- Verification panel (hidden until logged in) -->
+      <div id="adminPanel" class="section" hidden>
+        <p class="section-note">Students submit opportunities on the Submit page. Only verified ones appear for everyone else.</p>
+        <div id="pendingList"></div>
+        <div class="row-buttons">
+          <button id="adminLogout" class="ghost-btn">Log out</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="wrap">
+    <p><strong>OpportunityHub</strong></p>
+    <p>A first-year student project. Deadlines are sample data, so always check the official website before applying.</p>
+  </div>
+</footer>
+
+<!-- Our JavaScript file goes at the END so the page loads first -->
+<script src="script.js"></script>
+</body>
+</html>
