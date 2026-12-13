@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=ddac9fc5-2ca9-4d3a-87c8-bca8fc426deb
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Complaint Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>College Online Complaint Portal</h1>
+        <p>A website to register complaints and check their status.</p>
+    </header>
+
+    <nav>
+        <button data-page="home">Home</button>
+        <button data-page="register" class="guest-only">Student Register</button>
+        <button data-page="login" class="guest-only">Student Login</button>
+        <button data-page="complaint">Register Complaint</button>
+        <button data-page="mine" class="user-only">My Complaints</button>
+        <button data-page="track">Track Complaint</button>
+        <button data-page="admin">Admin</button>
+        <button id="logoutButton" class="user-only">Logout</button>
+    </nav>
+
+    <main>
+        <!-- Home -->
+        <section id="home" class="page">
+            <div class="hero">
+                <h2>Welcome to the Complaint Portal</h2>
+                <p>Report classroom issues, cleanliness, water supply, electricity and other facility problems.</p>
+                <button data-page="complaint">Register a Complaint</button>
+                <button data-page="track" class="outline">Track a Complaint</button>
+            </div>
+            <div class="grid">
+                <div class="panel"><span class="number">1</span><h3>Register or Login</h3><p class="note">Use your college email.</p></div>
+                <div class="panel"><span class="number">2</span><h3>Submit Complaint</h3><p class="note">Describe it and add a photo.</p></div>
+                <div class="panel"><span class="number">3</span><h3>Track Status</h3><p class="note">Use your complaint ID.</p></div>
+                <div class="panel"><span class="number">4</span><h3>Give Feedback</h3><p class="note">Rate the fix once resolved.</p></div>
+            </div>
+        </section>
+
+        <!-- Student Registration -->
+        <section id="register" class="page panel narrow hidden">
+            <h2>Student Registration</h2>
+            <form id="registerForm">
+                <label for="regName">Full Name</label>
+                <input id="regName" autocomplete="name" required>
+
+                <label for="regEmail">College Email</label>
+                <input id="regEmail" type="email" autocomplete="email" required>
+
+                <label for="regRoll">Roll Number</label>
+                <input id="regRoll" required>
+
+                <label for="regPassword">Password (at least 8 characters)</label>
+                <input id="regPassword" type="password" minlength="8" autocomplete="new-password" required>
+                <label class="check"><input type="checkbox" data-show="regPassword"> Show password</label>
+
+                <button type="submit" class="full">Create Account</button>
+            </form>
+        </section>
+
+        <!-- Student Login -->
+        <section id="login" class="page panel narrow hidden">
+            <h2>Student Login</h2>
+            <form id="loginForm">
+                <label for="loginEmail">College Email</label>
+                <input id="loginEmail" type="email" autocomplete="email" required>
+
+                <label for="loginPassword">Password</label>
+                <input id="loginPassword" type="password" autocomplete="current-password" required>
+                <label class="check"><input type="checkbox" data-show="loginPassword"> Show password</label>
+
+                <button type="submit" class="full">Login</button>
+            </form>
+        </section>
+
+        <!-- Complaint Registration -->
+        <section id="complaint" class="page panel narrow hidden">
+            <h2>Register a Complaint</h2>
+            <form id="complaintForm">
+                <label for="complaintTitle">Complaint Title</label>
+                <input id="complaintTitle" maxlength="80" placeholder="Example: Fan not working" required>
+
+                <label for="complaintCategory">Category</label>
+                <select id="complaintCategory" required>
+                    <option value="">Select category</option>
+                    <option>Classroom</option>
+                    <option>Library</option>
+                    <option>Hostel</option>
+                    <option>Cleanliness</option>
+                    <option>Electricity</option>
+                    <option>Water Supply</option>
+                    <option>Other</option>
+                </select>
+
+                <label for="complaintLocation">Location</label>
+                <input id="complaintLocation" placeholder="Example: Room 204" required>
+
+                <label for="complaintDescription">Complaint Description</label>
+                <textarea id="complaintDescription" maxlength="500" placeholder="What is wrong, and since when?" required></textarea>
+                <p class="note"><span id="charCount">0</span>/500</p>
+
+                <label for="complaintPhoto">Upload Photo (optional)</label>
+                <input id="complaintPhoto" type="file" accept="image/*">
+
+                <button type="submit" class="full">Submit Complaint</button>
+            </form>
+        </section>
+
+        <!-- My Complaints -->
+        <section id="mine" class="page hidden">
+            <h2>My Complaints</h2>
+            <div id="myComplaints"></div>
+        </section>
+
+        <!-- Complaint Tracking -->
+        <section id="track" class="page narrow hidden">
+            <div class="panel">
+                <h2>Track Complaint</h2>
+                <form id="trackForm">
+                    <label for="trackId">Enter Complaint ID</label>
+                    <input id="trackId" placeholder="Example: CMP1001" required>
+                    <button type="submit" class="full">Check Status</button>
+                </form>
+            </div>
+            <div id="trackResult" aria-live="polite"></div>
+        </section>
+
+        <!-- Admin Dashboard -->
+        <section id="admin" class="page hidden">
+            <div id="adminLoginArea" class="panel narrow">
+                <h2>Admin Login</h2>
+                <p class="note">Demo login: username <b>demo</b>, password <b>demo1234</b></p>
+                <form id="adminForm">
+                    <label for="adminName">Username</label>
+                    <input id="adminName" required>
+
+                    <label for="adminPassword">Password</label>
+                    <input id="adminPassword" type="password" required>
+
+                    <button type="submit" class="full">Admin Login</button>
+                </form>
+            </div>
+
+            <div id="adminDashboard" class="hidden">
+                <h2>Admin Dashboard</h2>
+                <div id="stats" class="grid"></div>
+                <div class="filters">
+                    <input id="searchBox" aria-label="Search" placeholder="Search by ID, title or location">
+                    <select id="statusFilter" aria-label="Filter by status">
+                        <option value="">All statuses</option>
+                        <option>Pending</option>
+                        <option>In Progress</option>
+                        <option>Resolved</option>
+                    </select>
+                </div>
+                <div id="allComplaints"></div>
+                <button id="adminLogoutButton" class="outline">Admin Logout</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>Demo project: data is saved only in this browser.</footer>
+    <div id="toast" role="status" class="hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="ddac9fc5-2ca9-4d3a-87c8-bca8fc426deb" data-app-host="app.netlify.com" data-account-tier="free"></script>

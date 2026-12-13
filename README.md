@@ -1,1 +1,1 @@
-# activity-5
+College Online Complaint Portal is a web-based complaint and grievance management system for college students. It gives students one place to report campus problems and follow them through to resolution, instead of relying on informal or paper-based complaints.
